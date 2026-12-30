@@ -15,7 +15,7 @@
 {"question": "How many sets of soft tyres does a driver get on a normal weekend?", "split": "test", "article": "B6.2.4", "evidence": "8 6 7 Soft Specification", "answer": "\\b8\\b|eight"}
 {"question": "What happens if a driver uses a single dry compound for the whole race?", "split": "dev", "article": "B6.3.6", "evidence": "disqualification", "answer": "disqualif"}
 {"question": "What is the basic limit on turbochargers per driver per season?", "split": "test", "article": "B8.2.2", "evidence": "3 turbochargers (TC)", "answer": "\\b3\\b|three"}
-{"question": "Do drivers get an extra power unit element in the 2026 season?", "split": "test", "article": "B8.2.3", "evidence": "permitted to use an additional unit", "answer": "additional|extra|yes"}
+{"question": "Do drivers get an extra power unit element in the 2026 season?", "split": "test", "article": "B8.2.3", "evidence": "permitted to use an additional unit", "answer": "^\\W*yes|permitted to use|\\b(can|may) use"}
 {"question": "How many operational staff may a team have at the circuit?", "split": "dev", "article": "B9.2.1", "evidence": "sixty (60)", "answer": "\\b60\\b|sixty"}
 {"question": "How many times a year may a team ignore the first overnight working restriction?", "split": "test", "article": "B9.5.3", "evidence": "Restricted Period One: Six (6) exceptions", "answer": "six|\\b6\\b"}
 {"question": "How old do you have to be to stand in the pit lane during a session?", "split": "test", "article": "B1.6.2", "evidence": "under the age of 16", "answer": "\\b16\\b"}
@@ -23,7 +23,7 @@
 {"question": "What happens to a qualifying lap set under double yellow flags?", "split": "test", "article": "B1.8.4", "evidence": "will have that lap time deleted", "answer": "delet"}
 {"question": "How many reprimands in a season lead to a grid penalty?", "split": "test", "article": "B1.9.5", "evidence": "five (5) reprimands", "answer": "five|\\b5\\b"}
 {"question": "How many red lights are there at the race start?", "split": "dev", "article": "B5.7.2", "evidence": "five red lights", "answer": "five|\\b5\\b"}
-{"question": "Can teams change the front wing angle in parc fermé?", "split": "test", "article": "Appendix B2, 2.1", "evidence": "adjustment of the position of the Front Wing Profiles", "answer": "yes|\\bcan\\b|\\bmay\\b|permitted|allowed"}
+{"question": "Can teams change the front wing angle in parc fermé?", "split": "test", "article": "Appendix B2, 2.1", "evidence": "adjustment of the position of the Front Wing Profiles", "answer": "^\\W*yes|\\b(can|may) (change|adjust|be)|\\b(is|are) (permitted|allowed)"}
 {"question": "How heavy can a podium trophy be?", "split": "test", "article": "Appendix B4, 4", "evidence": "must not exceed 5kg", "answer": "\\b5"}
 {"question": "How many fire extinguishers does the organiser give each team?", "split": "dev", "article": "B1.5.6", "evidence": "two (2) fire extinguishers", "answer": "two|\\b2\\b"}
 {"question": "What is the longest wheelbase allowed?", "split": "test", "article": "C2.3.3", "evidence": "less than or equal to 3400mm", "answer": "3[,. ]?400|3\\.4"}
@@ -58,6 +58,22 @@
 {"question": "How many wind tunnel runs does a team at 100% get?", "split": "dev", "article": "F4.6.1", "evidence": "RWTT Runs # 320", "answer": "\\b320"}
 {"question": "Which environmental accreditation level does every competitor need?", "split": "test", "article": "F2.1.1", "evidence": "3 Star", "answer": "\\b3\\b|three"}
 {"question": "How long will the race distance be in 2027?", "split": "test", "article": "B2.5.2", "evidence": "290km", "answer": "\\b290", "year": 2027}
+{"question": "What is the most races a season can have?", "split": "dev", "article": "A2.1.2", "evidence": "Championship is 24", "answer": "\\b24\\b"}
+{"question": "How big must the driver number on the car be?", "split": "dev", "article": "A2.4.6", "evidence": "minimum height of 160mm", "answer": "\\b160\\b"}
+{"question": "How many bottles of water wait in parc fermé after the race?", "split": "dev", "article": "Appendix B4, 10", "evidence": "3 bottles of water must be put in the parc fermé", "answer": "\\b3\\b|three"}
+{"question": "How far apart are the rows on the starting grid?", "split": "dev", "article": "B5.1.2", "evidence": "separated by 16 metres", "answer": "\\b16\\b|sixteen"}
+{"question": "How many mechanics may still be on the grid three minutes before the start?", "split": "dev", "article": "B5.5.4", "evidence": "sixteen (16) team personnel", "answer": "\\b16\\b|sixteen"}
+{"question": "How long is practice on a sprint weekend?", "split": "dev", "article": "B2.1.2", "evidence": "lasting one (1) hour", "answer": "\\bone\\b|\\b1\\b|\\b60\\b"}
+{"question": "When does an extra drivers' meeting on race day take place?", "split": "dev", "article": "B1.4.3", "evidence": "three (3) hours before the start of the Race", "answer": "three|\\b3\\b"}
+{"question": "How much fuel energy may the engine burn per hour?", "split": "dev", "article": "C5.2.3", "evidence": "3000MJ/h", "answer": "\\b3[, ]?000\\b"}
+{"question": "How thin can the walls of the exhaust pipes be?", "split": "dev", "article": "C5.8.3", "evidence": "minimum of 1.0mm", "answer": "\\b1(\\.0)?\\b"}
+{"question": "What is the lightest crankshaft allowed?", "split": "dev", "article": "C5.5.6", "evidence": "may not be less than 5800g", "answer": "5[, ]?800|\\b5\\.8"}
+{"question": "What may be used to cool down the driver inside the car?", "split": "dev", "article": "C14.6.4", "evidence": "may only be air, water", "answer": "water"}
+{"question": "How far may a team drive this year's car at a demo event?", "split": "dev", "article": "B11.7.2", "evidence": "exceed 15km", "answer": "\\b15\\b"}
+{"question": "How many kilometres can a team run on a filming day?", "split": "dev", "article": "B11.6.2", "evidence": "must not exceed 200km", "answer": "\\b200\\b"}
+{"question": "Can mechanics hide parts of the car behind a screen in the garage?", "split": "dev", "article": "B3.3.1", "evidence": "no screen, cover or other obstruction", "answer": "\\bno\\b|\\bnot\\b"}
+{"question": "How much shorter does the race get with every extra formation lap?", "split": "dev", "article": "B5.9.5", "evidence": "shortened by one (1) lap", "answer": "\\bone\\b|\\b1\\b"}
+{"question": "How soon after the message that the virtual safety car is ending can drivers race again?", "split": "dev", "article": "B5.12.4", "evidence": "between 10 and 15 seconds later", "answer": "\\b10\\b.*\\b15\\b"}
 {"question": "Who won the 2025 drivers' championship?", "split": "dev", "article": null}
 {"question": "How much do Formula 1 drivers earn per year?", "split": "test", "article": null}
 {"question": "What does a ticket for the Monaco Grand Prix cost?", "split": "test", "article": null}

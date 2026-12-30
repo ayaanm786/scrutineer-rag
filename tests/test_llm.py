@@ -6,8 +6,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from scrutineer.config import settings
-from scrutineer.llm import LLMError, llm_status, stream_chat
+from scrutineer import llm
+from scrutineer.config import OLLAMA_URL, settings
+from scrutineer.llm import LLMError, llm_status, start_ollama, stream_chat
 
 
 @pytest.fixture
@@ -72,3 +73,36 @@ def test_server_that_is_not_running(monkeypatch):
 
 def test_status_when_the_model_is_installed(server):
     assert llm_status() == {"model": settings.llm_model, "reachable": True, "installed": True}
+
+
+@pytest.fixture
+def started(monkeypatch):
+    """Record which programs would be started. The server answers once one has been."""
+    calls = []
+
+    class Process:
+        def __init__(self, command, env, **_):
+            calls.append((command, env))
+
+        def terminate(self):
+            pass
+
+    monkeypatch.setattr(llm.subprocess, "Popen", Process)
+    monkeypatch.setattr(llm.shutil, "which", lambda name: name)
+    monkeypatch.setattr(llm, "llm_status", lambda: {"reachable": bool(calls)})
+    return calls
+
+
+def test_own_ollama_server_starts_once_without_prompt_cache(monkeypatch, started):
+    monkeypatch.setattr(settings, "llm_base_url", OLLAMA_URL)
+    start_ollama()
+    start_ollama()
+    [(command, env)] = started
+    assert command == ["ollama", "serve"]
+    assert env["LLAMA_ARG_CACHE_RAM"] == "0"
+
+
+def test_no_ollama_server_for_another_endpoint(monkeypatch, started):
+    monkeypatch.setattr(settings, "llm_base_url", "https://api.example.com/v1")
+    start_ollama()
+    assert started == []

@@ -22,6 +22,7 @@ SECTIONS = {
     "F": ("Operational", FIA_BASE + "f_operational_-_iss_11_-_2026-10-01.pdf"),
 }
 SEASON = 2026
+OLLAMA_URL = "http://localhost:11435/v1"  # Ollama's own default is 11434, so both can run
 
 
 class Settings(BaseSettings):
@@ -38,8 +39,8 @@ class Settings(BaseSettings):
     rrf_k: int = 60  # rank fusion constant
     min_score: float = -5.0  # weaker passages are dropped; none left -> refuse without the LLM
 
-    # Any OpenAI-compatible chat endpoint. The default is Ollama on this machine.
-    llm_base_url: str = "http://localhost:11434/v1"
+    # Any OpenAI-compatible chat endpoint. By default the app runs its own Ollama server here.
+    llm_base_url: str = OLLAMA_URL
     llm_model: str = "qwen3.5:4b"
     llm_api_key: str = "ollama"
     llm_max_tokens: int = 400

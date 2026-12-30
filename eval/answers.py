@@ -10,6 +10,7 @@ import argparse
 import re
 
 from scrutineer.config import settings
+from scrutineer.llm import start_ollama
 from scrutineer.rag import Assistant
 from scrutineer.retrieve import Retriever
 
@@ -65,6 +66,7 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=("dev", "test"), default="test")
     split = parser.parse_args().split
 
+    start_ollama()
     assistant = Assistant(Retriever.load())
     list(assistant.ask("What is parc fermé?"))  # loads the language model, so timings are fair
     rows: dict[bool, list[dict]] = {True: [], False: []}

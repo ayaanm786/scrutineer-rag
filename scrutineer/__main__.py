@@ -18,9 +18,11 @@ def build() -> None:
 
 
 def ask(question: str) -> None:
+    from .llm import start_ollama
     from .rag import Assistant
     from .retrieve import Retriever
 
+    start_ollama()
     sources: list[dict] = []
     for event in Assistant(Retriever.load()).ask(question):
         if event["type"] == "sources":
@@ -52,9 +54,11 @@ def serve(port: int, open_browser: bool) -> None:
     import uvicorn
 
     from .api import create_app
+    from .llm import start_ollama
 
     url = f"http://localhost:{port}"
     print(f"Loading models. The app will be at {url}")
+    start_ollama()
     if open_browser:
         threading.Thread(target=open_when_ready, args=[url], daemon=True).start()
     uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")
