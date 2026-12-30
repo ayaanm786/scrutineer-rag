@@ -60,9 +60,10 @@ def fuse(rankings: list[list[int]], k: int = 60) -> list[tuple[int, float]]:
     return sorted(points.items(), key=lambda pair: -pair[1])
 
 
-def asks_about_future(question: str) -> bool:
+def season_of(question: str) -> int:
     """The PDFs also hold rules approved for later seasons. Use them only when asked."""
-    return any(int(year) > SEASON for year in re.findall(r"\b(20\d\d)\b", question))
+    years = [int(year) for year in re.findall(r"\b20\d\d\b", question)]
+    return max([SEASON, *years])
 
 
 def add_official_terms(question: str) -> str:
@@ -81,7 +82,7 @@ class Retriever:
         self.index = index
         self.embedder = embedder
         self.reranker = reranker
-        self.current = np.array([c.year == SEASON for c in index.chunks])
+        self.years = np.array([c.year for c in index.chunks])
 
     @classmethod
     def load(cls) -> "Retriever":
@@ -107,8 +108,7 @@ class Retriever:
     def search(self, question: str, mode: str = "rerank", top_k: int | None = None) -> list[Hit]:
         top_k = top_k or settings.top_k
         question = add_official_terms(question)
-        everything = np.ones(len(self.index.chunks), dtype=bool)
-        allowed = everything if asks_about_future(question) else self.current
+        allowed = self.years <= season_of(question)
 
         bm25 = self.bm25(question, allowed) if mode != "dense" else []
         dense = self.dense(question, allowed) if mode != "bm25" else []

@@ -10,7 +10,6 @@ CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 ARTICLE_NUMBER = re.compile(r"\b[A-F]\d+(?:\.\d+)*\b")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 THOUSANDS = re.compile(r"(?<=\d)[, '’‘](?=\d{3}(?!\d))")  # 1,000 and 1 000 and 1’000
-IN_THOUSANDS = "(‘000)"  # in the head of a table: 215 means 215,000
 WORDS = (
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
     "fifteen sixteen seventeen eighteen nineteen twenty"
@@ -37,10 +36,7 @@ def check_answer(answer: str, question: str, passages: list[str]) -> dict:
     cited = cited_numbers(answer)
     valid = [n for n in cited if 1 <= n <= len(passages)]
     source = " ".join([question, *(passages[n - 1] for n in valid)])
-    known = numbers_in(source)
-    if IN_THOUSANDS in source:
-        known |= {f"{float(n) * 1000:.12g}" for n in known}
-    unsupported = sorted(numbers_in(answer) - known, key=float)
+    unsupported = sorted(numbers_in(answer) - numbers_in(source), key=float)
     invalid = [n for n in cited if n not in valid]
     return {
         "cited": valid,

@@ -48,12 +48,6 @@ def test_large_numbers_are_compared_exactly():
     assert numbers_in("215,000,001") != numbers_in("215,000,000")
 
 
-def test_table_in_thousands():
-    table = "US Dollars (‘000) | Euros (‘000)\n215’000 | 198’663"
-    assert check_answer("The cap is $215,000,000 [1].", "How much?", [table])["passed"]
-    assert not check_answer("The cap is $216,000,000 [1].", "How much?", [table])["passed"]
-
-
 def test_article_numbers_and_citations_are_not_values():
     assert numbers_in("Article B1.6.3 and C5 say 80 [2]") == {"80"}
 

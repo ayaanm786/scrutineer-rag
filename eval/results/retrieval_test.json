@@ -2,9 +2,9 @@
   "questions": 40,
   "modes": {
     "bm25": {
-      "hit@1": 0.375,
+      "hit@1": 0.325,
       "hit@5": 0.65,
-      "mrr@10": 0.50125,
+      "mrr@10": 0.47625,
       "median_ms": 2,
       "missed_in_top_5": [
         "How many different drivers can a team race in one season?",
@@ -24,10 +24,10 @@
       ]
     },
     "dense": {
-      "hit@1": 0.65,
+      "hit@1": 0.625,
       "hit@5": 0.9,
-      "mrr@10": 0.7560416666666667,
-      "median_ms": 12,
+      "mrr@10": 0.7447916666666667,
+      "median_ms": 10,
       "missed_in_top_5": [
         "How long do cars run in Q1?",
         "How long is a sprint race in kilometres?",
@@ -36,9 +36,9 @@
       ]
     },
     "hybrid": {
-      "hit@1": 0.475,
-      "hit@5": 0.825,
-      "mrr@10": 0.6219444444444444,
+      "hit@1": 0.5,
+      "hit@5": 0.85,
+      "mrr@10": 0.6466666666666667,
       "median_ms": 14,
       "missed_in_top_5": [
         "How many different drivers can a team race in one season?",
@@ -46,15 +46,14 @@
         "What is the basic limit on turbochargers per driver per season?",
         "How many times a year may a team ignore the first overnight working restriction?",
         "What engine size do the cars use?",
-        "How many points is a full-length Grand Prix win worth?",
         "Can a team appeal a decision of the cost cap panel?"
       ]
     },
     "rerank": {
-      "hit@1": 0.775,
+      "hit@1": 0.75,
       "hit@5": 0.975,
-      "mrr@10": 0.8570833333333333,
-      "median_ms": 999,
+      "mrr@10": 0.8383333333333333,
+      "median_ms": 911,
       "missed_in_top_5": [
         "How many times a year may a team ignore the first overnight working restriction?"
       ]

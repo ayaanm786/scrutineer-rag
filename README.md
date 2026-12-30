@@ -17,7 +17,9 @@ The regulations are six PDFs with 613 pages, about 258,000 words. Scrutineer is 
 
 ## Results
 
-Measured on 50 test questions: 40 that the rules answer and 10 that they do not. All settings were chosen on 42 other questions. One caveat: the instructions for the language model were revised once after a first look at some of the test answers. The questions are in [`eval/questions.jsonl`](eval/questions.jsonl), each with its article and a quote that proves the answer.
+Measured on 50 test questions: 40 that the rules answer and 10 that they do not. All settings were chosen on 59 other questions.
+
+The test ran twice. The first run got 80% of the answers right, and reading the wrong ones showed that tables had lost their columns. The table reader was fixed, more everyday questions were added for tuning, and the test ran again. The numbers below are from the second run, so they may be a little optimistic. The questions are in [`eval/questions.jsonl`](eval/questions.jsonl), each with its article and a quote that proves the answer.
 
 **Finding the right article** (40 questions)
 
@@ -51,6 +53,7 @@ What these numbers taught:
 - **The reranker makes the difference.** Reading question and rule together puts the right article first far more often than comparing vectors.
 - **Merging two searches is not automatically better.** On these questions, BM25 brings in weak matches, and the merged list is worse than vector search alone. After reranking, the result is the same with or without BM25.
 - **Keyword search still earns its place.** For 40 random questions such as "What does Article C6.6.3 say?", vector search with reranking had the right article in the top 5 only 7 times, and with BM25 28 times. Now an article named in the question always comes first: 40 of 40.
+- **Tables need their column names.** "What is the budget cap for a team?" once mixed up dollars and pounds, although the search had found the right rule: the text had become one long line of numbers. Now every value carries its column name. On ten table questions, correct answers went from 6 to 9.
 - **Good chunks beat clever search.** With fixed windows, even the full search misses 1 answer in 5.
 
 ## How it works
@@ -58,7 +61,7 @@ What these numbers taught:
 ```mermaid
 flowchart LR
     subgraph Build["Build once"]
-        PDF[6 FIA PDFs] --> Parse[Parse layout<br>into articles] --> Chunk[3,005 chunks<br>with headings]
+        PDF[6 FIA PDFs] --> Parse[Parse layout<br>into articles] --> Chunk[3,008 chunks<br>with headings]
         Chunk --> Vectors[(FAISS<br>vectors)]
         Chunk --> Words[(BM25<br>words)]
     end
@@ -78,7 +81,7 @@ flowchart LR
 
 | Step | What happens | Why |
 |---|---|---|
-| **Parse** ([`parse.py`](scrutineer/parse.py)) | Reads position, size and colour of the text to find article numbers, headings and paragraphs. A table row becomes one line: `1st \| 6 \| 13 \| 19 \| 25`. | Plain text extraction mixes in page headers, comments and rules for later seasons, and turns tables into a long line of numbers. |
+| **Parse** ([`parse.py`](scrutineer/parse.py)) | Reads position, size and colour of the text to find article numbers, headings and paragraphs. In [tables](scrutineer/tables.py), each value gets its column name: `US Dollars: 215'000 \| Euros: 198'663`. | Plain text extraction mixes in page headers, comments and rules for later seasons, and turns tables into a long line of numbers. |
 | **Chunk** ([`chunk.py`](scrutineer/chunk.py)) | One chunk per article. Long articles are split between paragraphs. Each chunk starts with its headings. | A rule stays whole, and "it may be amended" makes sense only under the heading "Pit Lane". |
 | **Index** ([`index.py`](scrutineer/index.py)) | Stores a 384-number vector per chunk in FAISS, and the words for BM25. | About 3,000 vectors need no vector database: exact search takes around a millisecond. |
 | **Search** ([`retrieve.py`](scrutineer/retrieve.py)) | Vector search finds the same meaning, BM25 finds exact words. Reciprocal rank fusion merges both lists. An article named in the question comes first. | Vectors are weak at codes such as "C2.3.1". Fusion needs only ranks, so the two kinds of score never have to be compared. |
@@ -87,7 +90,7 @@ flowchart LR
 | **Check** ([`check.py`](scrutineer/check.py)) | Plain code tests that each citation exists and each number is in a cited rule. "0.70" equals "0.7" and "six" equals "6". | In a rulebook, a wrong number is the worst mistake, and code finds it reliably and for free. |
 | **Show** ([`api.py`](scrutineer/api.py), [`pages.py`](scrutineer/pages.py)) | FastAPI streams the answer word by word and draws the highlighted PDF page. | You see the sources after about a second and can check them while the model writes. |
 
-No RAG framework is used. The pipeline is about 950 lines of Python, so every step can be read and tested.
+No RAG framework is used. The pipeline is about 1,000 lines of Python, so every step can be read and tested.
 
 ## Run it
 
@@ -149,7 +152,7 @@ data/          regulations and index, created by "build" and not in this reposit
 
 ## Limits
 
-- **Everyday words can miss the official ones.** A small glossary in [`retrieve.py`](scrutineer/retrieve.py) covers common cases such as "halo", which the FIA calls "Secondary Roll Structure". "Spending limit for an engine manufacturer" still fails.
+- **Everyday words can miss the official ones.** A small glossary in [`retrieve.py`](scrutineer/retrieve.py) covers common cases such as "halo", which the FIA calls "Secondary Roll Structure". "What fuel do the cars use?" still fails.
 - **One search per question.** Questions that need several articles at once may get an incomplete answer, and there is no memory of earlier questions.
 - **The check covers citations and numbers, not meaning.** A sentence can cite the right rule and still explain it badly.
 - **Drawings are not read**, only text and tables.

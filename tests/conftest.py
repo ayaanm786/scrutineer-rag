@@ -42,6 +42,7 @@ def retriever() -> Retriever:
         make_chunk(2, "B2.5.2", "The Race distance is 290km.", year=2027),
         make_chunk(3, "C5.1.2", "Engine cubic capacity must be 1600cc."),
         make_chunk(4, "C9.6.1", "The number of forward gear ratios must be 8."),
+        make_chunk(5, "B2.5.2", "The Race distance is 280km.", year=2028),
     ]
     embedder = FakeEmbedder()
     vectors = embedder.encode([c.search_text for c in chunks])

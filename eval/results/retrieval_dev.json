@@ -1,10 +1,10 @@
 {
-  "questions": 36,
+  "questions": 53,
   "modes": {
     "bm25": {
-      "hit@1": 0.4722222222222222,
-      "hit@5": 0.6666666666666666,
-      "mrr@10": 0.5573192239858906,
+      "hit@1": 0.41509433962264153,
+      "hit@5": 0.6037735849056604,
+      "mrr@10": 0.48337825696316267,
       "median_ms": 2,
       "missed_in_top_5": [
         "How fast can cars go in the pit lane?",
@@ -14,47 +14,73 @@
         "What is the yearly spending limit for an engine manufacturer that is already racing?",
         "How many wind tunnel runs does a team at 100% get?",
         "What is the most races a season can have?",
-        "How long is practice on a sprint weekend?",
         "What is the lightest crankshaft allowed?",
         "What may be used to cool down the driver inside the car?",
         "How far may a team drive this year's car at a demo event?",
-        "How many kilometres can a team run on a filming day?"
+        "How many kilometres can a team run on a filming day?",
+        "How many points does second place get?",
+        "How many cars can each team enter?",
+        "How many races can there be in a season?",
+        "How many engines can a driver use in a season?",
+        "What is the budget cap for a team?",
+        "What fuel do the cars use?",
+        "How wide can an F1 car be?",
+        "When does the safety car come out?",
+        "How many cars per team may be available during a race weekend?",
+        "Is overtaking allowed behind the safety car?"
       ]
     },
     "dense": {
-      "hit@1": 0.6944444444444444,
-      "hit@5": 0.8888888888888888,
-      "mrr@10": 0.7759259259259259,
-      "median_ms": 12,
+      "hit@1": 0.5660377358490566,
+      "hit@5": 0.8301886792452831,
+      "mrr@10": 0.6667714884696017,
+      "median_ms": 10,
       "missed_in_top_5": [
         "What is the limit in Article C2.3.1?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?",
         "What is the lightest crankshaft allowed?",
-        "Can mechanics hide parts of the car behind a screen in the garage?"
+        "Can mechanics hide parts of the car behind a screen in the garage?",
+        "How long is Q3?",
+        "What is the budget cap for a team?",
+        "What fuel do the cars use?",
+        "When does the safety car come out?",
+        "Is overtaking allowed behind the safety car?"
       ]
     },
     "hybrid": {
-      "hit@1": 0.5833333333333334,
-      "hit@5": 0.8611111111111112,
-      "mrr@10": 0.6989969135802468,
-      "median_ms": 14,
+      "hit@1": 0.5094339622641509,
+      "hit@5": 0.7547169811320755,
+      "mrr@10": 0.6083033842467805,
+      "median_ms": 13,
       "missed_in_top_5": [
         "What is the limit in Article C2.3.1?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?",
         "What is the most races a season can have?",
         "What is the lightest crankshaft allowed?",
-        "What may be used to cool down the driver inside the car?"
+        "What may be used to cool down the driver inside the car?",
+        "How many races can there be in a season?",
+        "How long is Q3?",
+        "How many engines can a driver use in a season?",
+        "What is the budget cap for a team?",
+        "What fuel do the cars use?",
+        "How wide can an F1 car be?",
+        "When does the safety car come out?",
+        "Is overtaking allowed behind the safety car?"
       ]
     },
     "rerank": {
-      "hit@1": 0.6944444444444444,
-      "hit@5": 0.9166666666666666,
-      "mrr@10": 0.8072089947089948,
-      "median_ms": 997,
+      "hit@1": 0.6037735849056604,
+      "hit@5": 0.8679245283018868,
+      "mrr@10": 0.7352949985025456,
+      "median_ms": 923,
       "missed_in_top_5": [
         "What is the yearly spending limit for an engine manufacturer that is already racing?",
-        "What is the most races a season can have?",
-        "What is the lightest crankshaft allowed?"
+        "What is the lightest crankshaft allowed?",
+        "How long is Q3?",
+        "What fuel do the cars use?",
+        "When does the safety car come out?",
+        "Can a car be disqualified after weighing?",
+        "Is overtaking allowed behind the safety car?"
       ]
     }
   }

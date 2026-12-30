@@ -81,7 +81,7 @@
 {"question": "How many engines can a driver use in a season?", "split": "dev", "article": "B8.2.2", "evidence": "3 engines", "answer": "\\b3\\b|three"}
 {"question": "Is traction control allowed?", "split": "dev", "article": "C9.1.2", "evidence": "preventing the driven wheels from spinning under power", "answer": "\\bno\\b|\\bnot\\b"}
 {"question": "Do drivers need a super licence?", "split": "dev", "article": "A3.3.1", "evidence": "Super Licence", "answer": "^\\W*yes|must"}
-{"question": "What is the budget cap for a team?", "split": "dev", "article": "D4.1.3", "evidence": "US Dollars (‘000): 215’000", "answer": "(US Dollars|USD|US\\$|\\$)\\W{0,3}215|215[\\W\\d]{0,8}(million )?(US Dollars|USD|dollars)"}
+{"question": "What is the budget cap for a team?", "split": "dev", "article": "D4.1.3", "evidence": "US Dollars: 215,000,000", "answer": "215[,.]000[,.]000|215 million"}
 {"question": "What fuel do the cars use?", "split": "dev", "article": "C16.2", "evidence": "only fuel permitted is petrol", "answer": "petrol"}
 {"question": "What happens if two drivers finish the season with equal points?", "split": "dev", "article": "A2.1.4", "evidence": "greatest number", "answer": "(greatest|most|highest) number of (first|win)|most (wins|first)"}
 {"question": "How wide can an F1 car be?", "split": "dev", "article": "C2.3.1", "evidence": "950mm from the plane Y=0", "answer": "\\b950|1[,. ]?900"}

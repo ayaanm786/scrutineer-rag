@@ -12,6 +12,7 @@ from collections import Counter
 import pymupdf
 
 LEFT_EDGE = 62  # tables that start left of this are frames around numbered rules
+IN_THOUSANDS = " (‘000)"  # in the head of a column of money
 NUMBER = re.compile(r"[\d.,’' ]+[*%]*")
 
 Piece = tuple[float, float, str, float, bool]  # y, x, text, font size, bold
@@ -85,9 +86,12 @@ def _to_lines(rows: list[list[Cell]], texts: dict[Cell, str]) -> list[tuple[list
     def labelled(cell: Cell, is_name: bool) -> str:
         middle = (cell[0] + cell[2]) / 2
         label = " ".join(texts[h] for h in head if h[0] <= middle < h[2]).rstrip(": ")
-        if not label or (is_name and not NUMBER.fullmatch(texts[cell])):
-            return texts[cell]
-        return f"{label}: {texts[cell]}"
+        text = texts[cell]
+        if not label or (is_name and not NUMBER.fullmatch(text)):
+            return text
+        if IN_THOUSANDS in label and NUMBER.fullmatch(text):  # 215’000 -> 215,000,000
+            label, text = label.replace(IN_THOUSANDS, ""), text.replace("’", ",") + ",000"
+        return f"{label}: {text}"
 
     lines = [(row, texts[row[0]]) for row in rows[:start]]
     if has_name(rows[start]) and not NUMBER.fullmatch(texts[rows[end][0]]):

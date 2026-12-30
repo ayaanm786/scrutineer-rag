@@ -1,7 +1,7 @@
 import pytest
 
 from scrutineer.index import tokenize
-from scrutineer.retrieve import MODES, add_official_terms, asks_about_future, fuse
+from scrutineer.retrieve import MODES, add_official_terms, fuse, season_of
 
 
 def test_tokenizer_keeps_article_numbers_and_splits_units():
@@ -41,13 +41,13 @@ def test_rules_for_later_seasons_only_when_asked(retriever):
     now = retriever.search("What is the Race distance?")
     assert all(hit.chunk.year == 2026 for hit in now)
     later = retriever.search("What is the Race distance in 2027?")
-    assert any(hit.chunk.year == 2027 for hit in later)
+    assert {hit.chunk.year for hit in later} == {2026, 2027}
 
 
-def test_future_years_are_recognised():
-    assert asks_about_future("race distance in 2028")
-    assert not asks_about_future("race distance in 2026")
-    assert not asks_about_future("who won in 2021")
+def test_season_comes_from_the_question():
+    assert season_of("race distance in 2028") == 2028
+    assert season_of("race distance") == 2026
+    assert season_of("who won in 2021") == 2026
 
 
 def test_hits_explain_where_they_came_from(retriever):

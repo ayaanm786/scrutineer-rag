@@ -45,7 +45,7 @@ def test_language_model_problem_becomes_an_error_event(make_assistant):
 
 def test_health_reports_index_and_model(client):
     body = client.get("/api/health").json()
-    assert body["chunks"] == 5
+    assert body["chunks"] == 6
     assert set(body["llm"]) == {"model", "reachable", "installed"}
 
 
