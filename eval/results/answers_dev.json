@@ -1,12 +1,12 @@
 {
   "model": "qwen3.5:4b",
   "summary": {
-    "Correct answers": "92% (49/53)",
+    "Correct answers": "94% (50/53)",
     "Cites the expected article": "94% (49/52)",
-    "Passes the citation and number check": "98% (51/52)",
+    "Passes the citation and number check": "100% (52/52)",
     "Refuses questions the rules do not cover": "100% (6/6)",
     "Wrongly refuses": "2% (1/53)",
-    "Median time per answer": "13.6 s"
+    "Median time per answer": "14.1 s"
   },
   "rows": [
     {
@@ -24,7 +24,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 16.6,
+      "seconds": 15.2,
       "expected": "B1.6.3",
       "retrieved": true,
       "cites_expected": true,
@@ -45,7 +45,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 12.3,
+      "seconds": 13.3,
       "expected": "B1.7.3",
       "retrieved": true,
       "cites_expected": true,
@@ -66,7 +66,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.8,
+      "seconds": 14.9,
       "expected": "B2.2.2",
       "retrieved": true,
       "cites_expected": true,
@@ -87,7 +87,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 19.7,
+      "seconds": 20.8,
       "expected": "B2.5.3",
       "retrieved": true,
       "cites_expected": true,
@@ -108,7 +108,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 17.1,
+      "seconds": 17.9,
       "expected": "B5.12.3",
       "retrieved": true,
       "cites_expected": true,
@@ -129,7 +129,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 18.7,
+      "seconds": 19.5,
       "expected": "B6.3.6",
       "retrieved": true,
       "cites_expected": true,
@@ -150,7 +150,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 15.0,
+      "seconds": 15.3,
       "expected": "B9.2.1",
       "retrieved": true,
       "cites_expected": true,
@@ -171,7 +171,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.7,
+      "seconds": 14.1,
       "expected": "B1.5.10",
       "retrieved": true,
       "cites_expected": true,
@@ -192,7 +192,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 18.6,
+      "seconds": 19.6,
       "expected": "B5.7.2",
       "retrieved": true,
       "cites_expected": true,
@@ -213,7 +213,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 9.7,
+      "seconds": 10.1,
       "expected": "B1.5.6",
       "retrieved": true,
       "cites_expected": true,
@@ -234,7 +234,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 10.2,
+      "seconds": 10.6,
       "expected": "C4.5.2",
       "retrieved": true,
       "cites_expected": true,
@@ -255,7 +255,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 14.1,
+      "seconds": 14.9,
       "expected": "C5.2.7",
       "retrieved": true,
       "cites_expected": true,
@@ -276,7 +276,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 8.8,
+      "seconds": 9.2,
       "expected": "C5.3.6",
       "retrieved": true,
       "cites_expected": true,
@@ -297,7 +297,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 12.4,
+      "seconds": 13.1,
       "expected": "C6.5.2",
       "retrieved": true,
       "cites_expected": true,
@@ -318,7 +318,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.8,
+      "seconds": 15.6,
       "expected": "C14.4.1",
       "retrieved": true,
       "cites_expected": true,
@@ -339,7 +339,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 16.3,
+      "seconds": 17.6,
       "expected": "C2.3.1",
       "retrieved": true,
       "cites_expected": true,
@@ -360,7 +360,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 19.7,
+      "seconds": 20.8,
       "expected": "A3.3.1",
       "retrieved": true,
       "cites_expected": true,
@@ -381,7 +381,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 12.6,
+      "seconds": 13.1,
       "expected": "A7.5.4",
       "retrieved": true,
       "cites_expected": true,
@@ -393,7 +393,7 @@
       "refused_by": "model",
       "cited": [],
       "check": null,
-      "seconds": 19.4,
+      "seconds": 21.0,
       "expected": "E2.3.1",
       "retrieved": false,
       "cites_expected": false,
@@ -414,7 +414,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 17.6,
+      "seconds": 18.7,
       "expected": "F4.6.1",
       "retrieved": true,
       "cites_expected": true,
@@ -435,7 +435,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 5.9,
+      "seconds": 6.1,
       "expected": "A2.1.2",
       "retrieved": true,
       "cites_expected": true,
@@ -456,7 +456,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 12.9,
+      "seconds": 13.5,
       "expected": "A2.4.6",
       "retrieved": true,
       "cites_expected": true,
@@ -477,7 +477,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 7.8,
+      "seconds": 8.2,
       "expected": "Appendix B4, 10",
       "retrieved": true,
       "cites_expected": true,
@@ -498,7 +498,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 12.5,
+      "seconds": 13.2,
       "expected": "B5.1.2",
       "retrieved": true,
       "cites_expected": true,
@@ -519,7 +519,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 12.8,
+      "seconds": 13.5,
       "expected": "B5.5.4",
       "retrieved": true,
       "cites_expected": true,
@@ -527,20 +527,20 @@
     },
     {
       "question": "How long is practice on a sprint weekend?",
-      "answer": "On a sprint weekend, there is one (1) free practice session lasting one (1) hour [4].",
+      "answer": "On a Sprint weekend (Alternative Format Competition), there is one (1) free practice session (\"FP1\") lasting one (1) hour. [3]",
       "refused_by": null,
       "cited": [
         "Article B2.1.2"
       ],
       "check": {
         "cited": [
-          4
+          3
         ],
         "invalid_citations": [],
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.0,
+      "seconds": 13.2,
       "expected": "B2.1.2",
       "retrieved": true,
       "cites_expected": true,
@@ -584,7 +584,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 14.7,
+      "seconds": 15.0,
       "expected": "C5.2.3",
       "retrieved": true,
       "cites_expected": true,
@@ -607,7 +607,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 14.5,
+      "seconds": 14.7,
       "expected": "C5.8.3",
       "retrieved": true,
       "cites_expected": true,
@@ -628,7 +628,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 9.6,
+      "seconds": 9.7,
       "expected": "C5.5.6",
       "retrieved": true,
       "cites_expected": true,
@@ -651,7 +651,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 10.5,
+      "seconds": 10.8,
       "expected": "C14.6.4",
       "retrieved": true,
       "cites_expected": true,
@@ -672,7 +672,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 4.1,
+      "seconds": 4.0,
       "expected": "B11.7.2",
       "retrieved": true,
       "cites_expected": true,
@@ -693,7 +693,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 5.8,
+      "seconds": 5.7,
       "expected": "B11.6.2",
       "retrieved": true,
       "cites_expected": true,
@@ -714,7 +714,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 8.9,
+      "seconds": 9.1,
       "expected": "B3.3.1",
       "retrieved": true,
       "cites_expected": true,
@@ -735,7 +735,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 10.0,
+      "seconds": 10.5,
       "expected": "B5.9.5",
       "retrieved": true,
       "cites_expected": true,
@@ -756,7 +756,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 16.2,
+      "seconds": 17.0,
       "expected": "B5.12.4",
       "retrieved": true,
       "cites_expected": true,
@@ -764,26 +764,24 @@
     },
     {
       "question": "How many points does second place get?",
-      "answer": "Second place gets 4 points in a Race, 7 points in a Sprint, or 6 points in a Sprint if the leader completed 50% or more of the distance. [1][2]",
+      "answer": "Second place gets 4 points if the leader completed at least 2 laps but less than 25% of the race distance, 10 points if the leader completed at least 25% but less than 50% of the distance, 14 points if the leader completed at least 50% but less than 75% of the distance, or 18 points if the leader completed at least 75% of the distance [1].",
       "refused_by": null,
       "cited": [
-        "Article A2.2.1",
-        "Article A2.2.2"
+        "Article A2.2.1"
       ],
       "check": {
         "cited": [
-          1,
-          2
+          1
         ],
         "invalid_citations": [],
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 14.6,
+      "seconds": 22.6,
       "expected": "A2.2.1",
       "retrieved": true,
       "cites_expected": true,
-      "correct": false
+      "correct": true
     },
     {
       "question": "How many cars can each team enter?",
@@ -800,7 +798,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 9.2,
+      "seconds": 9.3,
       "expected": "A2.1.3",
       "retrieved": true,
       "cites_expected": true,
@@ -821,7 +819,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 7.8,
+      "seconds": 8.4,
       "expected": "A2.1.2",
       "retrieved": true,
       "cites_expected": true,
@@ -842,7 +840,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 19.3,
+      "seconds": 20.5,
       "expected": "B2.4.2",
       "retrieved": true,
       "cites_expected": true,
@@ -863,7 +861,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 14.0,
+      "seconds": 15.5,
       "expected": "B8.2.2",
       "retrieved": true,
       "cites_expected": true,
@@ -884,7 +882,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 9.7,
+      "seconds": 10.0,
       "expected": "C9.1.2",
       "retrieved": true,
       "cites_expected": true,
@@ -909,7 +907,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.4,
+      "seconds": 13.1,
       "expected": "A3.3.1",
       "retrieved": true,
       "cites_expected": true,
@@ -917,24 +915,20 @@
     },
     {
       "question": "What is the budget cap for a team?",
-      "answer": "The Cost Cap for a team is defined as a limit on certain costs incurred to develop, manufacture, test, and race F1 Cars in the Championship [2]. For the Full Year Financial Regulations Reporting Period ending on 31 December 2026, assuming 24 Competitions or fewer take place, the Cost Cap is $215,000,000 in US Dollars [1].",
+      "answer": "The Cost Cap for a team is $215,000,000 in US Dollars, £170,090,000 in Pounds Sterling, €198,663,000 in Euros, or CHF 189,992,000 in Swiss Francs [1].",
       "refused_by": null,
       "cited": [
-        "Article D4.1.3",
-        "Article D1.2.1"
+        "Article D4.1.3"
       ],
       "check": {
         "cited": [
-          1,
-          2
+          1
         ],
         "invalid_citations": [],
-        "unsupported_numbers": [
-          "2.15e+08"
-        ],
-        "passed": false
+        "unsupported_numbers": [],
+        "passed": true
       },
-      "seconds": 17.0,
+      "seconds": 16.1,
       "expected": "D4.1.3",
       "retrieved": true,
       "cites_expected": true,
@@ -976,7 +970,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 17.1,
+      "seconds": 17.5,
       "expected": "A2.1.4",
       "retrieved": true,
       "cites_expected": true,
@@ -997,7 +991,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 14.6,
+      "seconds": 14.7,
       "expected": "C2.3.1",
       "retrieved": true,
       "cites_expected": true,
@@ -1018,7 +1012,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 16.0,
+      "seconds": 16.6,
       "expected": "B1.9.5",
       "retrieved": true,
       "cites_expected": true,
@@ -1039,7 +1033,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.6,
+      "seconds": 14.2,
       "expected": "B5.13",
       "retrieved": true,
       "cites_expected": true,
@@ -1060,7 +1054,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 11.1,
+      "seconds": 11.6,
       "expected": "B3.2.5",
       "retrieved": true,
       "cites_expected": false,
@@ -1083,7 +1077,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 13.7,
+      "seconds": 14.1,
       "expected": "B8.1.1",
       "retrieved": true,
       "cites_expected": true,
@@ -1106,7 +1100,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 19.8,
+      "seconds": 20.4,
       "expected": "B5.13.2",
       "retrieved": false,
       "cites_expected": false,
@@ -1127,7 +1121,7 @@
         "unsupported_numbers": [],
         "passed": true
       },
-      "seconds": 7.4,
+      "seconds": 7.6,
       "expected": "C3.13.1",
       "retrieved": true,
       "cites_expected": true,
@@ -1139,7 +1133,7 @@
       "refused_by": "model",
       "cited": [],
       "check": null,
-      "seconds": 8.1
+      "seconds": 8.4
     },
     {
       "question": "Which team holds the record for the fastest pit stop?",
@@ -1147,7 +1141,7 @@
       "refused_by": "model",
       "cited": [],
       "check": null,
-      "seconds": 19.6
+      "seconds": 20.6
     },
     {
       "question": "How does the reverse grid work in Formula 2?",
@@ -1155,7 +1149,7 @@
       "refused_by": "model",
       "cited": [],
       "check": null,
-      "seconds": 18.2
+      "seconds": 19.2
     },
     {
       "question": "What is the lap record at Monza?",
@@ -1163,7 +1157,7 @@
       "refused_by": "search",
       "cited": [],
       "check": null,
-      "seconds": 1.3
+      "seconds": 1.4
     },
     {
       "question": "What is the capital of Australia?",
@@ -1171,7 +1165,7 @@
       "refused_by": "search",
       "cited": [],
       "check": null,
-      "seconds": 1.4
+      "seconds": 1.3
     },
     {
       "question": "What is the highest speed ever reached in a race?",
@@ -1179,7 +1173,7 @@
       "refused_by": "model",
       "cited": [],
       "check": null,
-      "seconds": 12.5
+      "seconds": 12.9
     }
   ]
 }

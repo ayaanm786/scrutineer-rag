@@ -2,7 +2,7 @@ const EXAMPLES = [
   "How fast can a car go in the pit lane?",
   "How much electrical power can the ERS-K deliver?",
   "What happens if a driver uses only one dry tyre specification in the Race?",
-  "How many gearbox ratios must a car have?",
+  "What is the budget cap for a team?",
   "Who won the 2025 championship?",
 ];
 

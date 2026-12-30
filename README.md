@@ -19,34 +19,34 @@ The regulations are six PDFs with 613 pages, about 258,000 words. Scrutineer is 
 
 Measured on 50 test questions: 40 that the rules answer and 10 that they do not. All settings were chosen on 59 other questions.
 
-The test ran twice. The first run got 80% of the answers right, and reading the wrong ones showed that tables had lost their columns. The table reader was fixed, more everyday questions were added for tuning, and the test ran again. The numbers below are from the second run, so they may be a little optimistic. The questions are in [`eval/questions.jsonl`](eval/questions.jsonl), each with its article and a quote that proves the answer.
+**How to read the numbers:** the full test ran twice. The first run got 80% of the answers right. Reading those answers showed that tables had lost their columns, so the table reader was fixed, more everyday questions were added for tuning, and the test ran again. The instructions for the model were also revised once after a look at early test answers. The results below are from the second run, so new questions will probably score somewhat lower. The questions are in [`eval/questions.jsonl`](eval/questions.jsonl), each with its article and a quote that proves the answer.
 
 **Finding the right article** (40 questions)
 
 | Search method | Right article first | Right article in top 5 | MRR@10 | Median time |
 |---|---|---|---|---|
-| BM25 (keywords) | 38% | 65% | 0.50 | 2 ms |
-| Vector | 65% | 90% | 0.76 | 12 ms |
-| Both merged | 48% | 82% | 0.62 | 14 ms |
-| **Both merged + reranker** | **78%** | **98%** | **0.86** | 999 ms |
+| BM25 (keywords) | 32% | 65% | 0.48 | 3 ms |
+| Vector | 62% | 90% | 0.74 | 13 ms |
+| Both merged | 50% | 85% | 0.65 | 16 ms |
+| **Both merged + reranker** | **75%** | **98%** | **0.84** | 913 ms |
 
 **Splitting the documents** (is the sentence with the answer in the top 5?)
 
 | Chunks | Vector search | Full search |
 |---|---|---|
-| Fixed windows of 200 words | 78% | 80% |
+| Fixed windows of 200 words | 80% | 82% |
 | **One chunk per article** | **90%** | **98%** |
 
 **Complete answers** with Qwen3.5 4B on a laptop CPU
 
 | Measure | Result |
 |---|---|
-| Correct answers | 80% (32/40) |
-| Cites the expected article | 94% (33/35) |
-| Passes the citation and number check | 97% (34/35) |
+| Correct answers | 95% (38/40) |
+| Cites the expected article | 97% (38/39) |
+| Passes the citation and number check | 97% (38/39) |
 | Refuses questions the rules do not cover | 100% (10/10) |
-| Wrongly refuses | 12% (5/40) |
-| Median time per answer | 11.7 s |
+| Wrongly refuses | 2% (1/40) |
+| Median time per answer | 12.9 s |
 
 What these numbers taught:
 
@@ -54,7 +54,7 @@ What these numbers taught:
 - **Merging two searches is not automatically better.** On these questions, BM25 brings in weak matches, and the merged list is worse than vector search alone. After reranking, the result is the same with or without BM25.
 - **Keyword search still earns its place.** For 40 random questions such as "What does Article C6.6.3 say?", vector search with reranking had the right article in the top 5 only 7 times, and with BM25 28 times. Now an article named in the question always comes first: 40 of 40.
 - **Tables need their column names.** "What is the budget cap for a team?" once mixed up dollars and pounds, although the search had found the right rule: the text had become one long line of numbers. Now every value carries its column name. On ten table questions, correct answers went from 6 to 9.
-- **Good chunks beat clever search.** With fixed windows, even the full search misses 1 answer in 5.
+- **Good chunks beat clever search.** With fixed windows, even the full search misses about 1 answer in 6. With one chunk per article it misses 1 in 40.
 
 ## How it works
 
@@ -81,10 +81,10 @@ flowchart LR
 
 | Step | What happens | Why |
 |---|---|---|
-| **Parse** ([`parse.py`](scrutineer/parse.py)) | Reads position, size and colour of the text to find article numbers, headings and paragraphs. In [tables](scrutineer/tables.py), each value gets its column name: `US Dollars: 215'000 \| Euros: 198'663`. | Plain text extraction mixes in page headers, comments and rules for later seasons, and turns tables into a long line of numbers. |
+| **Parse** ([`parse.py`](scrutineer/parse.py)) | Reads position, size and colour of the text to find article numbers, headings and paragraphs. In [tables](scrutineer/tables.py), each value gets its column name: `US Dollars: 215,000,000 \| Euros: 198,663,000`. | Plain text extraction mixes in page headers, comments and rules for later seasons, and turns tables into a long line of numbers. |
 | **Chunk** ([`chunk.py`](scrutineer/chunk.py)) | One chunk per article. Long articles are split between paragraphs. Each chunk starts with its headings. | A rule stays whole, and "it may be amended" makes sense only under the heading "Pit Lane". |
 | **Index** ([`index.py`](scrutineer/index.py)) | Stores a 384-number vector per chunk in FAISS, and the words for BM25. | About 3,000 vectors need no vector database: exact search takes around a millisecond. |
-| **Search** ([`retrieve.py`](scrutineer/retrieve.py)) | Vector search finds the same meaning, BM25 finds exact words. Reciprocal rank fusion merges both lists. An article named in the question comes first. | Vectors are weak at codes such as "C2.3.1". Fusion needs only ranks, so the two kinds of score never have to be compared. |
+| **Search** ([`retrieve.py`](scrutineer/retrieve.py)) | Vector search finds the same meaning, BM25 finds exact words. Reciprocal rank fusion merges both lists. An article named in the question comes first. Rules for a later season replace the current ones only when the question names that year. | Vectors are weak at codes such as "C2.3.1". Fusion needs only ranks, so the two kinds of score never have to be compared. |
 | **Rerank** ([`retrieve.py`](scrutineer/retrieve.py)) | A cross-encoder reads the question together with each of the best 30 chunks and sorts them again. | It is more accurate than comparing two separate vectors, but too slow to run on every chunk. |
 | **Answer** ([`rag.py`](scrutineer/rag.py), [`llm.py`](scrutineer/llm.py)) | The model gets the numbered rules and must answer from them only. Weak rules are left out. With none left, the app refuses without calling the model. | Fewer chances to make something up, and less text to read on a slow CPU. |
 | **Check** ([`check.py`](scrutineer/check.py)) | Plain code tests that each citation exists and each number is in a cited rule. "0.70" equals "0.7" and "six" equals "6". | In a rulebook, a wrong number is the worst mistake, and code finds it reliably and for free. |
@@ -133,7 +133,7 @@ By default the app starts its own Ollama server on port 11435 and stops it at th
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                      # 61 tests, about 10 seconds
+pytest                      # 64 tests, about 10 seconds
 python -m eval.retrieval    # the search table above
 python -m eval.chunking     # the chunking table
 python -m eval.answers      # the answers table, takes several minutes
@@ -154,7 +154,7 @@ data/          regulations and index, created by "build" and not in this reposit
 
 - **Everyday words can miss the official ones.** A small glossary in [`retrieve.py`](scrutineer/retrieve.py) covers common cases such as "halo", which the FIA calls "Secondary Roll Structure". "What fuel do the cars use?" still fails.
 - **One search per question.** Questions that need several articles at once may get an incomplete answer, and there is no memory of earlier questions.
-- **The check covers citations and numbers, not meaning.** A sentence can cite the right rule and still explain it badly.
+- **The check covers citations and numbers, not meaning.** A sentence can cite the right rule and still explain it badly. One test answer does: it says the front wing angle is fixed in parc fermé, but the rules allow adjusting it.
 - **Drawings are not read**, only text and tables.
 - **The test set is small.** It has 50 questions, written for this project from the documents, so one question changes a score by 2.5 points or more.
 - **The regulations change.** The links in `config.py` point to the issues that were current in December 2026.

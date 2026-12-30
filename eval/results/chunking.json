@@ -3,8 +3,8 @@
   "fixed_chunks": 1618,
   "evidence_in_top_5": {
     "Fixed 200-word windows": {
-      "dense": 31,
-      "rerank": 32
+      "dense": 32,
+      "rerank": 33
     },
     "One chunk per article": {
       "dense": 36,
