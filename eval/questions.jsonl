@@ -23,7 +23,7 @@
 {"question": "What happens to a qualifying lap set under double yellow flags?", "split": "test", "article": "B1.8.4", "evidence": "will have that lap time deleted", "answer": "delet"}
 {"question": "How many reprimands in a season lead to a grid penalty?", "split": "test", "article": "B1.9.5", "evidence": "five (5) reprimands", "answer": "five|\\b5\\b"}
 {"question": "How many red lights are there at the race start?", "split": "dev", "article": "B5.7.2", "evidence": "five red lights", "answer": "five|\\b5\\b"}
-{"question": "Can teams change the front wing angle in parc fermé?", "split": "test", "article": "Appendix B2, 2.1", "evidence": "adjustment of the position of the Front Wing Profiles", "answer": "^\\W*yes|\\b(can|may) (change|adjust|be)|\\b(is|are) (permitted|allowed)"}
+{"question": "Can teams change the front wing angle in parc fermé?", "split": "test", "article": "Appendix B2, 2.1", "evidence": "adjustment of the position of the Front Wing Profiles", "answer": "^\\W*yes|\\b(can|may) (change|adjust|be (changed|adjusted))|\\b(is|are) (permitted|allowed)"}
 {"question": "How heavy can a podium trophy be?", "split": "test", "article": "Appendix B4, 4", "evidence": "must not exceed 5kg", "answer": "\\b5"}
 {"question": "How many fire extinguishers does the organiser give each team?", "split": "dev", "article": "B1.5.6", "evidence": "two (2) fire extinguishers", "answer": "two|\\b2\\b"}
 {"question": "What is the longest wheelbase allowed?", "split": "test", "article": "C2.3.3", "evidence": "less than or equal to 3400mm", "answer": "3[,. ]?400|3\\.4"}

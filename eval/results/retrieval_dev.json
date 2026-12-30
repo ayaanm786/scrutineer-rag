@@ -1,10 +1,10 @@
 {
-  "questions": 20,
+  "questions": 36,
   "modes": {
     "bm25": {
-      "hit@1": 0.45,
-      "hit@5": 0.7,
-      "mrr@10": 0.5601190476190476,
+      "hit@1": 0.4722222222222222,
+      "hit@5": 0.6666666666666666,
+      "mrr@10": 0.5573192239858906,
       "median_ms": 2,
       "missed_in_top_5": [
         "How fast can cars go in the pit lane?",
@@ -12,36 +12,49 @@
         "How many operational staff may a team have at the circuit?",
         "What is the electrical power limit of the MGU-K?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?",
-        "How many wind tunnel runs does a team at 100% get?"
+        "How many wind tunnel runs does a team at 100% get?",
+        "What is the most races a season can have?",
+        "How long is practice on a sprint weekend?",
+        "What is the lightest crankshaft allowed?",
+        "What may be used to cool down the driver inside the car?",
+        "How far may a team drive this year's car at a demo event?",
+        "How many kilometres can a team run on a filming day?"
       ]
     },
     "dense": {
-      "hit@1": 0.75,
-      "hit@5": 0.9,
-      "mrr@10": 0.8166666666666667,
-      "median_ms": 14,
+      "hit@1": 0.6944444444444444,
+      "hit@5": 0.8888888888888888,
+      "mrr@10": 0.7759259259259259,
+      "median_ms": 12,
       "missed_in_top_5": [
         "What is the limit in Article C2.3.1?",
-        "What is the yearly spending limit for an engine manufacturer that is already racing?"
+        "What is the yearly spending limit for an engine manufacturer that is already racing?",
+        "What is the lightest crankshaft allowed?",
+        "Can mechanics hide parts of the car behind a screen in the garage?"
       ]
     },
     "hybrid": {
-      "hit@1": 0.6,
-      "hit@5": 0.9,
-      "mrr@10": 0.7141666666666666,
-      "median_ms": 16,
+      "hit@1": 0.5833333333333334,
+      "hit@5": 0.8611111111111112,
+      "mrr@10": 0.6989969135802468,
+      "median_ms": 14,
       "missed_in_top_5": [
         "What is the limit in Article C2.3.1?",
-        "What is the yearly spending limit for an engine manufacturer that is already racing?"
+        "What is the yearly spending limit for an engine manufacturer that is already racing?",
+        "What is the most races a season can have?",
+        "What is the lightest crankshaft allowed?",
+        "What may be used to cool down the driver inside the car?"
       ]
     },
     "rerank": {
-      "hit@1": 0.65,
-      "hit@5": 0.95,
-      "mrr@10": 0.8,
-      "median_ms": 943,
+      "hit@1": 0.6944444444444444,
+      "hit@5": 0.9166666666666666,
+      "mrr@10": 0.8072089947089948,
+      "median_ms": 997,
       "missed_in_top_5": [
-        "What is the yearly spending limit for an engine manufacturer that is already racing?"
+        "What is the yearly spending limit for an engine manufacturer that is already racing?",
+        "What is the most races a season can have?",
+        "What is the lightest crankshaft allowed?"
       ]
     }
   }

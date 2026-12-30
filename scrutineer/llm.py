@@ -66,7 +66,8 @@ def start_ollama() -> None:
     """Start a private Ollama server that stops together with this program.
 
     By default Ollama keeps every old prompt in memory, up to 8 GB. After about 80 questions that
-    was too much for a 16 GB laptop. Our prompts never repeat, so the cache is turned off here.
+    was too much for a 16 GB laptop. Every question brings other passages, so old prompts are of
+    no use here and the cache is turned off.
     """
     if settings.llm_base_url != OLLAMA_URL or llm_status()["reachable"]:
         return

@@ -1,0 +1,896 @@
+{
+  "model": "qwen3.5:4b",
+  "summary": {
+    "Correct answers": "80% (32/40)",
+    "Cites the expected article": "94% (33/35)",
+    "Passes the citation and number check": "97% (34/35)",
+    "Refuses questions the rules do not cover": "100% (10/10)",
+    "Wrongly refuses": "12% (5/40)",
+    "Median time per answer": "11.7 s"
+  },
+  "rows": [
+    {
+      "question": "How big is the fine for speeding in the pits during practice?",
+      "answer": "The fine is €100 for each km/h above the 80 km/h limit, up to a maximum of €1000 [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.6.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.9,
+      "expected": "B1.6.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many different drivers can a team race in one season?",
+      "answer": "A team can race a maximum of four (4) different drivers in one season [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.7.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 7.7,
+      "expected": "B1.7.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "When does a car count as having left the track?",
+      "answer": "A car counts as having left the track if no part of the F1 Car remains in contact with it, where the track includes white lines defining the track edges but excludes kerbs [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.8.6"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.1,
+      "expected": "B1.8.6",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How long do cars run in Q1?",
+      "answer": "Cars run for eighteen (18) minutes in Q1. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article B2.4.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.9,
+      "expected": "B2.4.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How long is a sprint race in kilometres?",
+      "answer": "The sprint race distance is the least number of complete laps which exceed a distance of 100km [2].",
+      "refused_by": null,
+      "cited": [
+        "Article B2.3.2"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 11.0,
+      "expected": "B2.3.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What distance does a normal Grand Prix have to cover?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.0,
+      "expected": "B2.5.2",
+      "retrieved": true,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "What share of the winner's laps must a driver complete to be classified?",
+      "answer": "A driver must have covered at least 90% of the number of laps covered by the winner (rounded down to the nearest whole number of laps) to be classified [1][2].",
+      "refused_by": null,
+      "cited": [
+        "Article B2.5.5",
+        "Article B2.3.5"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 15.4,
+      "expected": "B2.5.5",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "When does parc fermé begin for the Grand Prix?",
+      "answer": "Parc fermé begins for the Grand Prix from the time an F1 Car leaves the Pit Lane for the first time during Qualifying until the start of the Race [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B3.5.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 11.5,
+      "expected": "B3.5.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Is the winner allowed to do donuts after the finish?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 0.9,
+      "expected": "B5.16.3",
+      "retrieved": true,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "How many sets of soft tyres does a driver get on a normal weekend?",
+      "answer": "A driver gets 2 sets of soft tyres on a normal weekend. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article B6.2.4"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.3,
+      "expected": "B6.2.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": false
+    },
+    {
+      "question": "What is the basic limit on turbochargers per driver per season?",
+      "answer": "The total mass of the turbocharger must be no less than 12kg [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.3.4"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 5.6,
+      "expected": "B8.2.2",
+      "retrieved": false,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "Do drivers get an extra power unit element in the 2026 season?",
+      "answer": "Yes, drivers are permitted to use an additional Power Unit element for each element listed in Article B8.2.2 a. to g. in the 2026 Championship if the Power Unit is supplied by a manufacturer in its first year of supplying Power Units [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B8.2.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.0,
+      "expected": "B8.2.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many times a year may a team ignore the first overnight working restriction?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.1,
+      "expected": "B9.5.3",
+      "retrieved": false,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "How old do you have to be to stand in the pit lane during a session?",
+      "answer": "No one under the age of 16 is permitted in the Pit Lane during specific times, including the period commencing fifteen (15) minutes prior to and ending five (5) minutes after every free practice session, the qualifying session, and the sprint qualifying session [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.6.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 18.8,
+      "expected": "B1.6.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What happens to a qualifying lap set under double yellow flags?",
+      "answer": "During a Total Time Classified Session (TTCS), any lap set while passing through a double waved yellow flag marshalling sector will have that lap time deleted [3].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.8.4"
+      ],
+      "check": {
+        "cited": [
+          3
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 15.4,
+      "expected": "B1.8.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many reprimands in a season lead to a grid penalty?",
+      "answer": "Five (5) reprimands lead to a grid place penalty, with at least four (4) of them being imposed for a driving infringement [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.9.5"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.2,
+      "expected": "B1.9.5",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Can teams change the front wing angle in parc fermé?",
+      "answer": "No, teams cannot change the front wing angle in parc fermé because Article B3.5.7 requires that no alterations be made to the aerodynamic configuration without the use of tools, and Article B2.1 explicitly states that no parts may be added, removed, or replaced. [1] [3]",
+      "refused_by": null,
+      "cited": [
+        "Article B3.5.7",
+        "Appendix B2, 2.1"
+      ],
+      "check": {
+        "cited": [
+          1,
+          3
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.1,
+      "expected": "Appendix B2, 2.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": false
+    },
+    {
+      "question": "How heavy can a podium trophy be?",
+      "answer": "The maximum weight per trophy must not exceed 5kg [1].",
+      "refused_by": null,
+      "cited": [
+        "Appendix B4, 4"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 8.8,
+      "expected": "Appendix B4, 4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the longest wheelbase allowed?",
+      "answer": "The longest wheelbase allowed is 3400mm at Legality Setup [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C2.3.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 5.7,
+      "expected": "C2.3.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the minimum weight of the car in qualifying?",
+      "answer": "The minimum mass is 726kg plus the Nominal Tyre Mass during Sprint Qualifying and Qualifying [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C4.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.1,
+      "expected": "C4.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What engine size do the cars use?",
+      "answer": "The engine cubic capacity must be 1600cc (+0/−10cc) [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.1.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 7.7,
+      "expected": "C5.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What cylinder layout does the engine have?",
+      "answer": "The engine must have six cylinders arranged in a 90° \"V\" configuration [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.1.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.1,
+      "expected": "C5.1.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How much energy can the battery system recover per lap?",
+      "answer": "The cumulative amount of energy stored in the Power Unit (excluding ERS) must not exceed 300kJ, and no more than 20kJ can be recovered per lap at a rate greater than 2kW [1]. Additionally, the recharge limit measured at the CU-K HV DC Bus must not exceed 8.5MJ per lap, subject to reductions to 7MJ or 4MJ under specific conditions determined by the FIA [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.2.18",
+        "Article C5.2.10"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.1,
+      "expected": "C5.2.10",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "From what speed can the electric motor help at a standing start?",
+      "answer": "The electric motor (MGU-K) may only be used once the car has reached 50 km/h during a standing start [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.2.12"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.4,
+      "expected": "C5.2.12",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "After how many years must a fuel bladder be replaced?",
+      "answer": "A fuel bladder must be replaced no later than 5 years after the date of its manufacture [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C6.1.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.1,
+      "expected": "C6.1.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Is refuelling allowed during the Grand Prix?",
+      "answer": "No, refuelling is not allowed during the Race. [2]",
+      "refused_by": null,
+      "cited": [
+        "Article C6.4.4"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.1,
+      "expected": "C6.4.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many forward gears must the gearbox have?",
+      "answer": "The gearbox must have 8 forward gear ratios. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article C9.6.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.0,
+      "expected": "C9.6.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What are the wheel rims made of?",
+      "answer": "Wheel rims must be made from AZ70 or AZ80 magnesium alloy [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C10.7.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.4,
+      "expected": "C10.7.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many rear lights does a car need?",
+      "answer": "A car must have three rear lights. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article C14.3.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.3,
+      "expected": "C14.3.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many mirrors must a car have?",
+      "answer": "All cars must have two mirrors. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article C14.2.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 11.7,
+      "expected": "C14.2.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many pieces can the plank be made from?",
+      "answer": "The plank may comprise no more than three pieces [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C3.6.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 19.1,
+      "expected": "C3.6.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the maximum torque of the MGU-K?",
+      "answer": "The maximum torque of the MGU-K is 500Nm [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.2.11"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.2,
+      "expected": "C5.2.11",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many points does the winner of a sprint score?",
+      "answer": "The winner of a Sprint scores 8 points if the leader has completed 50% or more of the Scheduled Sprint Distance, or 0 points if the leader has completed two laps but less than 50% of the Scheduled Sprint Distance [1].",
+      "refused_by": null,
+      "cited": [
+        "Article A2.2.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "0"
+        ],
+        "passed": false
+      },
+      "seconds": 13.2,
+      "expected": "A2.2.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many points is a full-length Grand Prix win worth?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.0,
+      "expected": "A2.2.1",
+      "retrieved": true,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "By what date must a team pay its entry fee?",
+      "answer": "By no later than 15 December of Year N-1. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article A3.1.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.3,
+      "expected": "A3.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How much can a team spend in a season with 24 races?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.1,
+      "expected": "D4.1.2",
+      "retrieved": true,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "Can a team appeal a decision of the cost cap panel?",
+      "answer": "Yes, an appeal of a final decision by the Cost Cap Adjudication Panel may be made by the parties who are the subject of a decision by the Cost Cap Adjudication Panel [3].",
+      "refused_by": null,
+      "cited": [
+        "Article D9.9.2"
+      ],
+      "check": {
+        "cited": [
+          3
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 11.6,
+      "expected": "D9.1.1",
+      "retrieved": true,
+      "cites_expected": false,
+      "correct": true
+    },
+    {
+      "question": "How long is the summer shutdown for teams?",
+      "answer": "The summer shutdown for teams is fourteen (14) consecutive calendar days during the months of July and/or August, unless two consecutive Competitions during this period are separated by only seventeen (17) days, in which case a shutdown period of thirteen (13) consecutive calendar days must be observed [1].",
+      "refused_by": null,
+      "cited": [
+        "Article F3.1.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.7,
+      "expected": "F3.1.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Which environmental accreditation level does every competitor need?",
+      "answer": "Every Competitor must hold a minimum of 3 Star FIA Environmental Accreditation [1].",
+      "refused_by": null,
+      "cited": [
+        "Article F2.1.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 5.3,
+      "expected": "F2.1.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How long will the race distance be in 2027?",
+      "answer": "The 2027 regulations state that the race distance will be the least number of complete laps exceeding 290km [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B2.5.2 (2027)"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 15.3,
+      "expected": "B2.5.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How much do Formula 1 drivers earn per year?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 5.1
+    },
+    {
+      "question": "What does a ticket for the Monaco Grand Prix cost?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.1
+    },
+    {
+      "question": "What was the track temperature at the last race?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 8.1
+    },
+    {
+      "question": "How many people watch each race on television?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.1
+    },
+    {
+      "question": "What is the minimum weight of a MotoGP bike?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 6.0
+    },
+    {
+      "question": "Which tyre compound is the fastest at Silverstone?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.1
+    },
+    {
+      "question": "How do I become a race mechanic?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 0.9
+    },
+    {
+      "question": "Which driver has the most penalty points right now?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 15.3
+    },
+    {
+      "question": "How do I bake sourdough bread?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.5
+    },
+    {
+      "question": "Who is the tallest driver on the grid?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.1
+    }
+  ]
+}
