@@ -1,0 +1,8 @@
+# Downloaded regulations (copyright FIA) and the index built from them
+data/
+
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

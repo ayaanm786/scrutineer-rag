@@ -1,0 +1,12 @@
+# CPU build of PyTorch: much smaller than the default one, and no graphics card is needed
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+rank-bm25==0.2.2
+numpy==2.6.0
+pymupdf==2.3
+fastapi==0.170.7
+uvicorn==0.58.0
+httpx==0.29.0
+pydantic-settings==2.16.4
