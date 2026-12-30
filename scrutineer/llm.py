@@ -27,6 +27,7 @@ def stream_chat(messages: list[dict]) -> Iterator[str]:
         "model": settings.llm_model,
         "messages": messages,
         "temperature": 0,  # the same question should get the same answer
+        "presence_penalty": 0,  # the model must be free to repeat words and numbers from the rules
         "max_tokens": settings.llm_max_tokens,
         "stream": True,
     }

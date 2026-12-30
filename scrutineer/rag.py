@@ -15,9 +15,12 @@ REFUSAL = "I can't find that in the 2026 regulations."
 SYSTEM_PROMPT = f"""You answer questions about the 2026 FIA Formula 1 regulations.
 Use only the numbered passages you are given. Do not use anything you remember about Formula 1.
 
+- The question may use everyday words where the rules use official ones. For example, a team is a
+  "Competitor" and the Grand Prix is "the Race". Go by the meaning.
 - Answer in one or two short sentences. Give the exact values, units and conditions in the rule.
 - After every fact, cite the passage it comes from, like this: [2]
-- If the passages do not answer the question, reply with exactly this sentence and nothing else:
+- Only if none of the passages helps to answer the question, reply with exactly this sentence and
+  nothing else:
 {REFUSAL}"""
 
 
