@@ -2,6 +2,8 @@
 rem Starts Scrutineer on Windows. The first run sets everything up, which takes a while.
 cd /d "%~dp0"
 set MODEL=qwen3.5:4b
+rem Ollama's own folder, in case Windows does not know it yet right after the installation
+set "PATH=%PATH%;%LOCALAPPDATA%\Programs\Ollama"
 
 if not exist .venv\Scripts\uvicorn.exe (
     echo Installing the Python packages...

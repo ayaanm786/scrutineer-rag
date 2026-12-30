@@ -53,7 +53,7 @@ What these numbers taught:
 - **The reranker makes the difference.** Reading question and rule together puts the right article first far more often than comparing vectors.
 - **Merging two searches is not automatically better.** On these questions, BM25 brings in weak matches, and the merged list is worse than vector search alone. After reranking, the result is the same with or without BM25.
 - **Keyword search still earns its place.** For 40 random questions such as "What does Article C6.6.3 say?", vector search with reranking had the right article in the top 5 only 7 times, and with BM25 28 times. Now an article named in the question always comes first: 40 of 40.
-- **Tables need their column names.** "What is the budget cap for a team?" once mixed up dollars and pounds, although the search had found the right rule: the text had become one long line of numbers. Now every value carries its column name. On ten table questions, correct answers went from 6 to 9.
+- **Tables need their column names.** "What is the budget cap for a team?" once mixed up dollars and pounds, although the search had found the right rule: the text had become one long line of numbers. Splitting the table into rows was not enough: 6 of 10 table questions were answered correctly. With the column name at every value, it is 9 of 10.
 - **Good chunks beat clever search.** With fixed windows, even the full search misses about 1 answer in 6. With one chunk per article it misses 1 in 40.
 
 ## How it works
