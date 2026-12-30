@@ -19,6 +19,14 @@ def test_prompt_has_the_numbered_passages_and_the_question(make_assistant):
     assert user["content"].endswith("Question: What is the speed limit in the pit lane?")
 
 
+def test_weak_passages_are_not_given_to_the_language_model(make_assistant):
+    assistant = make_assistant("1600cc [1].")
+    sources = list(assistant.ask("Engine cubic capacity?"))[0]["sources"]
+    assert [s["label"] for s in sources] == ["Article C5.1.2"]
+    assert "[1] " in assistant.prompts[0][1]["content"]
+    assert "[2] " not in assistant.prompts[0][1]["content"]
+
+
 def test_unrelated_question_is_refused_without_the_language_model(make_assistant):
     assistant = make_assistant("Canberra")
     done = list(assistant.ask("Capital of Australia?"))[-1]

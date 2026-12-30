@@ -1,7 +1,7 @@
 import pytest
 
 from scrutineer.index import tokenize
-from scrutineer.retrieve import MODES, asks_about_future, fuse
+from scrutineer.retrieve import MODES, add_official_terms, asks_about_future, fuse
 
 
 def test_tokenizer_keeps_article_numbers_and_splits_units():
@@ -48,3 +48,16 @@ def test_hits_explain_where_they_came_from(retriever):
     assert hit.bm25_rank == 1
     assert hit.dense_rank == 1
     assert hit.fused_rank == 1
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("How strong is the halo?", "How strong is the halo? (Secondary Roll Structure)"),
+        ("Is DRS allowed?", "Is DRS allowed? (Driver Adjustable Bodywork)"),
+        ("What is the MGU-K limit?", "What is the MGU-K limit? (ERS-K)"),
+        ("How long is the race?", "How long is the race?"),
+    ],
+)
+def test_everyday_words_get_their_official_name(question, expected):
+    assert add_official_terms(question) == expected

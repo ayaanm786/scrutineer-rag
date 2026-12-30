@@ -19,6 +19,20 @@ from .index import Index, load_models, tokenize
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 MODES = ("bm25", "dense", "hybrid", "rerank")
 
+# Fans and the FIA use different words. The official ones are added to the question.
+GLOSSARY = {
+    r"mgu-?k": "ERS-K",
+    r"red[- ]flag\w*": "race suspended",
+    r"engine (?:manufacturer|maker|supplier)s?": "PU Manufacturer",
+    r"budget cap": "Cost Cap",
+    r"drs|active aero\w*": "Driver Adjustable Bodywork",
+    r"battery": "Energy Store",
+    r"halo": "Secondary Roll Structure",
+    r"track limits": "leave the track",
+    r"jump(?:ed|ing|s)? (?:the )?start": "False Start",
+    r"tyre warmers?": "tyre blankets",
+}
+
 
 @dataclass
 class Hit:
@@ -46,6 +60,17 @@ def asks_about_future(question: str) -> bool:
     return any(int(year) > SEASON for year in re.findall(r"\b(20\d\d)\b", question))
 
 
+def add_official_terms(question: str) -> str:
+    """ "What does the halo weigh?" -> "What does the halo weigh? (Secondary Roll Structure)" """
+    terms = [
+        official
+        for everyday, official in GLOSSARY.items()
+        if re.search(rf"\b(?:{everyday})\b", question, re.IGNORECASE)
+        and official.lower() not in question.lower()
+    ]
+    return f"{question} ({', '.join(terms)})" if terms else question
+
+
 class Retriever:
     def __init__(self, index: Index, embedder, reranker):
         self.index = index
@@ -71,6 +96,7 @@ class Retriever:
 
     def search(self, question: str, mode: str = "rerank", top_k: int | None = None) -> list[Hit]:
         top_k = top_k or settings.top_k
+        question = add_official_terms(question)
         everything = np.ones(len(self.index.chunks), dtype=bool)
         allowed = everything if asks_about_future(question) else self.current
 

@@ -16,6 +16,11 @@ from scrutineer.retrieve import Retriever
 from .common import load_questions, percent, save
 
 
+def has_fact(answer: str, pattern: str) -> bool:
+    spaced = re.sub(r"(?<=\d)(?=[A-Za-z])", " ", answer)  # 80km/h -> 80 km/h
+    return bool(re.search(pattern, spaced, re.IGNORECASE))
+
+
 def run(assistant: Assistant, question: dict) -> dict:
     events = list(assistant.ask(question["question"]))
     sources, done = events[0]["sources"], events[-1]
@@ -32,9 +37,7 @@ def run(assistant: Assistant, question: dict) -> dict:
         row["expected"] = question["article"]
         row["retrieved"] = any(question["article"] in s["label"] for s in sources)
         row["cites_expected"] = any(question["article"] in label for label in cited)
-        row["correct"] = not done["refused_by"] and bool(
-            re.search(question["answer"], done["answer"], re.IGNORECASE)
-        )
+        row["correct"] = not done["refused_by"] and has_fact(done["answer"], question["answer"])
     return row
 
 

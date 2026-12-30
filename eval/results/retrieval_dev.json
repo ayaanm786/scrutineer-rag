@@ -3,13 +3,12 @@
   "modes": {
     "bm25": {
       "hit@1": 0.45,
-      "hit@5": 0.65,
-      "mrr@10": 0.5434523809523809,
+      "hit@5": 0.7,
+      "mrr@10": 0.5601190476190476,
       "median_ms": 2,
       "missed_in_top_5": [
         "How fast can cars go in the pit lane?",
         "At how many race weekends must each car be handed to a rookie in practice?",
-        "If a race is red-flagged, what is the longest it can last in total?",
         "How many operational staff may a team have at the circuit?",
         "What is the electrical power limit of the MGU-K?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?",
@@ -17,36 +16,31 @@
       ]
     },
     "dense": {
-      "hit@1": 0.65,
-      "hit@5": 0.8,
-      "mrr@10": 0.7300595238095238,
-      "median_ms": 12,
+      "hit@1": 0.75,
+      "hit@5": 0.9,
+      "mrr@10": 0.8166666666666667,
+      "median_ms": 14,
       "missed_in_top_5": [
-        "If a race is red-flagged, what is the longest it can last in total?",
-        "What is the electrical power limit of the MGU-K?",
         "What is the limit in Article C2.3.1?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?"
       ]
     },
     "hybrid": {
       "hit@1": 0.6,
-      "hit@5": 0.85,
-      "mrr@10": 0.6866666666666666,
+      "hit@5": 0.9,
+      "mrr@10": 0.7141666666666666,
       "median_ms": 16,
       "missed_in_top_5": [
-        "What is the electrical power limit of the MGU-K?",
         "What is the limit in Article C2.3.1?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?"
       ]
     },
     "rerank": {
       "hit@1": 0.65,
-      "hit@5": 0.85,
-      "mrr@10": 0.7633928571428571,
-      "median_ms": 925,
+      "hit@5": 0.95,
+      "mrr@10": 0.8,
+      "median_ms": 943,
       "missed_in_top_5": [
-        "If a race is red-flagged, what is the longest it can last in total?",
-        "What is the electrical power limit of the MGU-K?",
         "What is the yearly spending limit for an engine manufacturer that is already racing?"
       ]
     }

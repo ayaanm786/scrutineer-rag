@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterator
 from .check import check_answer
 from .config import SECTIONS, settings
 from .llm import stream_chat
-from .retrieve import Hit, Retriever
+from .retrieve import Hit, Retriever, add_official_terms
 
 Chat = Callable[[list[dict]], Iterator[str]]  # messages in, pieces of the answer out
 PAGE_HEIGHT = 842  # A4, in PDF points
@@ -15,7 +15,7 @@ REFUSAL = "I can't find that in the 2026 regulations."
 SYSTEM_PROMPT = f"""You answer questions about the 2026 FIA Formula 1 regulations.
 Use only the numbered passages you are given. Do not use anything you remember about Formula 1.
 
-- Answer in one to three short sentences. Give the exact values, units and conditions in the rule.
+- Answer in one or two short sentences. Give the exact values, units and conditions in the rule.
 - After every fact, cite the passage it comes from, like this: [2]
 - If the passages do not answer the question, reply with exactly this sentence and nothing else:
 {REFUSAL}"""
@@ -25,9 +25,10 @@ def build_messages(question: str, hits: list[Hit]) -> list[dict]:
     passages = "\n\n".join(
         f"[{n}] {hit.chunk.header}\n{hit.chunk.text}" for n, hit in enumerate(hits, start=1)
     )
+    asked = add_official_terms(question)
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Passages:\n\n{passages}\n\nQuestion: {question}"},
+        {"role": "user", "content": f"Passages:\n\n{passages}\n\nQuestion: {asked}"},
     ]
 
 
@@ -65,7 +66,10 @@ class Assistant:
         def elapsed() -> int:
             return round((time.perf_counter() - started) * 1000)
 
-        hits = self.retriever.search(question)
+        found = self.retriever.search(question)
+        # Weak passages only slow the language model down, so it does not get them
+        relevant = [hit for hit in found if hit.score >= settings.min_score]
+        hits = relevant or found
         search_ms = elapsed()
         yield {
             "type": "sources",
@@ -74,7 +78,7 @@ class Assistant:
         }
 
         # Nothing relevant enough: refuse here, so the LLM gets no chance to make something up.
-        if not hits or hits[0].score < settings.min_score:
+        if not relevant:
             yield {"type": "token", "text": REFUSAL}
             yield self._done(REFUSAL, question, hits, "search", None, elapsed())
             return

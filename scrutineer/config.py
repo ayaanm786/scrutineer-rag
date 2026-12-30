@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     rerank_pool: int = 30  # how many fused results the cross-encoder scores
     top_k: int = 5  # passages given to the LLM
     rrf_k: int = 60  # rank fusion constant
-    min_score: float = -5.0  # best reranker score below this -> refuse without calling the LLM
+    min_score: float = -5.0  # weaker passages are dropped; none left -> refuse without the LLM
 
     # Any OpenAI-compatible chat endpoint. The default is Ollama on this machine.
     llm_base_url: str = "http://localhost:11434/v1"
