@@ -1,0 +1,61 @@
+{
+  "questions": 40,
+  "modes": {
+    "bm25": {
+      "hit@1": 0.375,
+      "hit@5": 0.7,
+      "mrr@10": 0.5125,
+      "median_ms": 2,
+      "missed_in_top_5": [
+        "How many different drivers can a team race in one season?",
+        "How long is a sprint race in kilometres?",
+        "When does parc fermé begin for the Grand Prix?",
+        "Is the winner allowed to do donuts after the finish?",
+        "What is the basic limit on turbochargers per driver per season?",
+        "How many times a year may a team ignore the first overnight working restriction?",
+        "Can teams change the front wing angle in parc fermé?",
+        "What engine size do the cars use?",
+        "From what speed can the electric motor help at a standing start?",
+        "How many forward gears must the gearbox have?",
+        "How many points is a full-length Grand Prix win worth?",
+        "Can a team appeal a decision of the cost cap panel?"
+      ]
+    },
+    "dense": {
+      "hit@1": 0.65,
+      "hit@5": 0.9,
+      "mrr@10": 0.7560416666666667,
+      "median_ms": 11,
+      "missed_in_top_5": [
+        "How long do cars run in Q1?",
+        "How long is a sprint race in kilometres?",
+        "How many reprimands in a season lead to a grid penalty?",
+        "What engine size do the cars use?"
+      ]
+    },
+    "hybrid": {
+      "hit@1": 0.5,
+      "hit@5": 0.825,
+      "mrr@10": 0.6419444444444444,
+      "median_ms": 15,
+      "missed_in_top_5": [
+        "How many different drivers can a team race in one season?",
+        "How long is a sprint race in kilometres?",
+        "What is the basic limit on turbochargers per driver per season?",
+        "How many times a year may a team ignore the first overnight working restriction?",
+        "What engine size do the cars use?",
+        "How many points is a full-length Grand Prix win worth?",
+        "Can a team appeal a decision of the cost cap panel?"
+      ]
+    },
+    "rerank": {
+      "hit@1": 0.8,
+      "hit@5": 0.975,
+      "mrr@10": 0.8695833333333333,
+      "median_ms": 893,
+      "missed_in_top_5": [
+        "How many times a year may a team ignore the first overnight working restriction?"
+      ]
+    }
+  }
+}

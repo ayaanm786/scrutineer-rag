@@ -1,8 +1,8 @@
 """How often does each search method find the right article?
 
-python eval/retrieval.py               compare BM25, dense, hybrid and hybrid + reranker
-python eval/retrieval.py --split dev   the same on the questions used for choosing settings
-python eval/retrieval.py --scores      best reranker score per dev question, to choose MIN_SCORE
+python -m eval.retrieval               compare BM25, dense, hybrid and hybrid + reranker
+python -m eval.retrieval --split dev   the same on the questions used for choosing settings
+python -m eval.retrieval --scores      best reranker score per dev question, to choose MIN_SCORE
 """
 
 import argparse
@@ -11,7 +11,7 @@ import time
 from scrutineer.config import SEASON
 from scrutineer.retrieve import MODES, Retriever
 
-from common import load_questions, save
+from .common import load_questions, save
 
 DEPTH = 10
 

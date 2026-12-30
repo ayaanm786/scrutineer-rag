@@ -3,7 +3,7 @@
 An answer counts as correct when it contains the expected fact (a pattern in questions.jsonl).
 Scoring is plain pattern matching, so it is repeatable and needs no second model as a judge.
 
-python eval/answers.py         takes several minutes with a local model
+python -m eval.answers         takes several minutes with a local model
 """
 
 import argparse
@@ -13,7 +13,7 @@ from scrutineer.config import settings
 from scrutineer.rag import Assistant
 from scrutineer.retrieve import Retriever
 
-from common import load_questions, percent, save
+from .common import load_questions, percent, save
 
 
 def run(assistant: Assistant, question: dict) -> dict:

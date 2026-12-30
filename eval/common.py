@@ -1,12 +1,10 @@
 """Shared by the evaluation scripts: the questions and where results are saved."""
 
 import json
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
 RESULTS = HERE / "results"
-sys.path.insert(0, str(HERE.parent))  # so the scripts run without installing the package
 
 
 def load_questions(split: str) -> list[dict]:

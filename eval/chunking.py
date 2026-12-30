@@ -4,7 +4,7 @@ The baseline is what most tutorials do: raw page text, cut every 200 words with 
 Both versions use the same models and the same search. A question counts as found when one of the
 top 5 chunks contains the sentence that answers it (the "evidence" in questions.jsonl).
 
-python eval/chunking.py        takes a few minutes, because it embeds the baseline first
+python -m eval.chunking        takes a few minutes, because it embeds the baseline first
 """
 
 import faiss
@@ -15,7 +15,7 @@ from scrutineer.config import SEASON, SECTIONS, pdf_path
 from scrutineer.index import Index, embed_passages
 from scrutineer.retrieve import Retriever
 
-from common import load_questions, percent, save
+from .common import load_questions, percent, save
 
 SIZE, OVERLAP = 200, 40
 

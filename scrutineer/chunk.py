@@ -30,8 +30,16 @@ class Chunk:
 
     @property
     def search_text(self) -> str:
-        """What gets embedded, keyword-indexed and reranked."""
+        """What gets embedded and keyword-indexed."""
         return f"{self.header}\n{self.text}"
+
+    @property
+    def rerank_text(self) -> str:
+        """What the cross-encoder reads: only the two closest headings, then the text."""
+        headings = " > ".join(self.header.split(" > ")[-2:])
+        if self.year > SEASON:
+            headings += f" ({self.year})"
+        return f"{headings}\n{self.text}"
 
     def to_dict(self) -> dict:
         return asdict(self)

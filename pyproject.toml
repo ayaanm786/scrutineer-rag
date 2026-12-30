@@ -14,7 +14,3 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "PT"]
 ignore = ["SIM905"]  # "a b c".split() is easier to read than a long list
-
-[tool.ruff.lint.isort]
-known-first-party = ["scrutineer"]
-known-local-folder = ["common"]

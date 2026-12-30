@@ -48,3 +48,10 @@ def test_future_rules_say_so_in_label_and_header():
     (chunk,) = make_chunks([article("A new rule.", year=2027)])
     assert chunk.label == "Article D5.1.1 (2027)"
     assert chunk.header.startswith("Approved change for 2027, not in force in 2026.")
+
+
+def test_reranker_sees_only_the_closest_headings():
+    now, later = make_chunks([article("Text."), article("Text.", year=2027)])
+    assert "Section" not in now.rerank_text
+    assert now.rerank_text.count(" > ") == 1
+    assert "(2027)" in later.rerank_text

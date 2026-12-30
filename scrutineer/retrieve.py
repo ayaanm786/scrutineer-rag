@@ -86,7 +86,7 @@ class Retriever:
         ]
         if mode == "rerank" and hits:
             hits = hits[: settings.rerank_pool]
-            scores = self.reranker.predict([(question, h.chunk.search_text) for h in hits])
+            scores = self.reranker.predict([(question, h.chunk.rerank_text) for h in hits])
             for hit, score in zip(hits, scores, strict=True):
                 hit.score = float(score)
             hits.sort(key=lambda h: -h.score)

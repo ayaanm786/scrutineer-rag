@@ -3,9 +3,9 @@ rem Starts Scrutineer on Windows. The first run sets everything up, which takes 
 cd /d "%~dp0"
 set MODEL=qwen3.5:4b
 
-if not exist .venv\Scripts\python.exe (
+if not exist .venv\Scripts\uvicorn.exe (
     echo Installing the Python packages...
-    py -3 -m venv .venv || goto failed
+    py -3.12 -m venv .venv || goto failed
     .venv\Scripts\python -m pip install -r requirements.txt || goto failed
 )
 

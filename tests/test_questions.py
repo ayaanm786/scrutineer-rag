@@ -2,15 +2,11 @@
 
 import json
 import re
-import sys
-from pathlib import Path
 
 import pytest
 
+from eval.common import load_questions
 from scrutineer.config import INDEX_DIR, SEASON
-
-sys.path.insert(0, str(Path(__file__).parent.parent / "eval"))
-from common import load_questions
 
 QUESTIONS = load_questions("dev") + load_questions("test")
 
