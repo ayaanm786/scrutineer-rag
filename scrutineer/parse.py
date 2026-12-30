@@ -5,6 +5,7 @@ The PDFs have a strict layout, and the parser relies on it:
   * chapter headings (ARTICLE B1: ..., APPENDIX B2: ...) are bold and 12pt
   * lines inside a paragraph are about 15pt apart, paragraphs are further apart
   * text colour has a meaning: red (governance) and green (comments) text is not a rule
+  * tables have grid lines (see tables.py)
 """
 
 import re
@@ -13,6 +14,7 @@ from dataclasses import dataclass, field
 import pymupdf
 
 from .config import SEASON
+from .tables import may_have_table, take_tables
 
 BODY_TOP, BODY_BOTTOM = 60, 772  # outside this band are the page header and footer
 LEFT_COLUMN = 62  # x position: article numbers start left of this
@@ -41,9 +43,9 @@ class Paragraph:
     boxes: list[list[float]]  # [page, top, bottom], one per page the paragraph touches
 
     def add(self, row: "Row") -> None:
-        self.text = f"{self.text} {row.text}"
+        self.text += ("\n" if row.table else " ") + row.text
         if self.boxes[-1][0] == row.page:
-            self.boxes[-1][2] = row.y + ROW_HEIGHT
+            self.boxes[-1][2] = row.box[2]
         else:
             self.boxes.append(row.box)
 
@@ -78,10 +80,12 @@ class Row:
     left: str  # text in the left (number) column, or ""
     text: str  # the rest of the row
     glued: bool = False  # number and text were one piece, so this row starts the rule
+    table: bool = False
+    height: float = ROW_HEIGHT
 
     @property
     def box(self) -> list[float]:
-        return [self.page, self.y, self.y + ROW_HEIGHT]
+        return [self.page, self.y, self.y + self.height]
 
 
 def _is_struck_out(span: dict) -> bool:
@@ -103,11 +107,16 @@ def read_rows(page: pymupdf.Page, page_number: int) -> list[Row]:
                 if s["color"] not in IGNORED_COLOURS and not _is_struck_out(s)
             ]
             text = " ".join("".join(s["text"] for s in spans).split())
-            if text:
-                bold = "Bold" in spans[0]["font"]
-                pieces.append((y, x, text, spans[0]["size"], bold))
+            size, bold = (spans[0]["size"], "Bold" in spans[0]["font"]) if text else (0, False)
+            pieces.append((y, x, text, size, bold))
 
-    pieces.sort()
+    table_rows = []
+    if may_have_table(pieces):
+        for y, bottom, text in take_tables(page, pieces):
+            row = Row(page_number, y, LEFT_COLUMN, 10, False, "", text, table=True)
+            row.height = bottom - y + ROW_HEIGHT
+            table_rows.append(row)
+    pieces = sorted(p for p in pieces if p[2])
     rows: list[list[tuple]] = []
     for piece in pieces:
         if rows and piece[0] - rows[-1][0][0] < 4:
@@ -128,7 +137,7 @@ def read_rows(page: pymupdf.Page, page_number: int) -> list[Row]:
         rest = row[1:] if in_left else row
         text = " ".join(p[2] for p in rest)
         result.append(Row(page_number, y, x, size, bold, left, text, bool(glued and left)))
-    return _lift_centred_numbers(result)
+    return _lift_centred_numbers(sorted(result + table_rows, key=lambda row: row.y))
 
 
 def _lift_centred_numbers(rows: list[Row]) -> list[Row]:
@@ -210,6 +219,8 @@ def parse_pdf(path: str, section: str) -> list[Article]:
         new_paragraph = (
             previous is None or row.page != previous.page or row.y - previous.y > PARAGRAPH_GAP
         )
+        if row.table or (previous and previous.table):  # a table is a paragraph of its own
+            new_paragraph = not (row.table and previous and previous.table)
         definition = DEFINITION.match(row.text)
         if definition and new_paragraph and is_appendix and "DEFINITIONS" in chapter.upper():
             current = start(f"Appendix {chapter_id}", f"“{definition.group(1)}”", row)
@@ -228,7 +239,11 @@ def parse_pdf(path: str, section: str) -> list[Article]:
             and not LIST_MARKER.match(row.text)
             and (
                 not new_paragraph
-                or (row.page != previous.page and current.paragraphs[-1].text[-1] not in ".;:")
+                or (
+                    row.page != previous.page
+                    and not previous.table
+                    and current.paragraphs[-1].text[-1] not in ".;:"
+                )
             )
         )
         if same_paragraph:

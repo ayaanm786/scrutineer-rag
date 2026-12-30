@@ -33,6 +33,8 @@ GLOSSARY = {
     r"track limits": "leave the track",
     r"jump(?:ed|ing|s)? (?:the )?start": "False Start",
     r"tyre warmers?": "tyre blankets",
+    r"races|race weekends?": "Competitions",
+    r"sprint weekends?": "Alternative Format Competition",
 }
 
 

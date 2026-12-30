@@ -12,7 +12,7 @@
 {"question": "When does parc fermé begin for the Grand Prix?", "split": "test", "article": "B3.5.1", "evidence": "leaves the Pit Lane for the first time during Qualifying", "answer": "qualifying"}
 {"question": "Can a driver pit for a new front wing under the virtual safety car?", "split": "dev", "article": "B5.12.3", "evidence": "for the purpose of changing tyres", "answer": "tyre"}
 {"question": "Is the winner allowed to do donuts after the finish?", "split": "test", "article": "B5.16.3", "evidence": "act of celebration", "answer": "celebrat"}
-{"question": "How many sets of soft tyres does a driver get on a normal weekend?", "split": "test", "article": "B6.2.4", "evidence": "8 6 7 Soft Specification", "answer": "\\b8\\b|eight"}
+{"question": "How many sets of soft tyres does a driver get on a normal weekend?", "split": "test", "article": "B6.2.4", "evidence": "Soft Specification | Standard Format Competition: 8", "answer": "\\b8\\b|eight"}
 {"question": "What happens if a driver uses a single dry compound for the whole race?", "split": "dev", "article": "B6.3.6", "evidence": "disqualification", "answer": "disqualif"}
 {"question": "What is the basic limit on turbochargers per driver per season?", "split": "test", "article": "B8.2.2", "evidence": "3 turbochargers (TC)", "answer": "\\b3\\b|three"}
 {"question": "Do drivers get an extra power unit element in the 2026 season?", "split": "test", "article": "B8.2.3", "evidence": "permitted to use an additional unit", "answer": "^\\W*yes|permitted to use|\\b(can|may) use"}
@@ -47,8 +47,8 @@
 {"question": "How many pieces can the plank be made from?", "split": "test", "article": "C3.6.2", "evidence": "no more than three pieces", "answer": "three|\\b3\\b"}
 {"question": "What is the maximum torque of the MGU-K?", "split": "test", "article": "C5.2.11", "evidence": "500Nm", "answer": "\\b500"}
 {"question": "How many penalty points get a driver banned for a race?", "split": "dev", "article": "A3.3.1", "evidence": "12 penalty points", "answer": "\\b12\\b|twelve"}
-{"question": "How many points does the winner of a sprint score?", "split": "test", "article": "A2.2.2", "evidence": "1st 8", "answer": "\\b8\\b|eight"}
-{"question": "How many points is a full-length Grand Prix win worth?", "split": "test", "article": "A2.2.1", "evidence": "1st 6 13 19 25", "answer": "\\b25\\b"}
+{"question": "How many points does the winner of a sprint score?", "split": "test", "article": "A2.2.2", "evidence": "1st | Points Col. 1 ≥ 50%: 8", "answer": "\\b8\\b|eight"}
+{"question": "How many points is a full-length Grand Prix win worth?", "split": "test", "article": "A2.2.1", "evidence": "Points Col. 4 ≥75%: 25", "answer": "\\b25\\b"}
 {"question": "What administrative fee does a team pay to lodge an appeal?", "split": "dev", "article": "A7.5.4", "evidence": "administrative fee of €5,000", "answer": "5[,. ]?000"}
 {"question": "By what date must a team pay its entry fee?", "split": "test", "article": "A3.1.2", "evidence": "15 December", "answer": "15 December|December 15"}
 {"question": "How much can a team spend in a season with 24 races?", "split": "test", "article": "D4.1.2", "evidence": "US Dollars 215,000,000", "answer": "\\b215"}
@@ -74,6 +74,23 @@
 {"question": "Can mechanics hide parts of the car behind a screen in the garage?", "split": "dev", "article": "B3.3.1", "evidence": "no screen, cover or other obstruction", "answer": "\\bno\\b|\\bnot\\b"}
 {"question": "How much shorter does the race get with every extra formation lap?", "split": "dev", "article": "B5.9.5", "evidence": "shortened by one (1) lap", "answer": "\\bone\\b|\\b1\\b"}
 {"question": "How soon after the message that the virtual safety car is ending can drivers race again?", "split": "dev", "article": "B5.12.4", "evidence": "between 10 and 15 seconds later", "answer": "\\b10\\b.*\\b15\\b"}
+{"question": "How many points does second place get?", "split": "dev", "article": "A2.2.1", "evidence": "Points Col. 4 ≥75%: 18", "answer": "\\b18\\b"}
+{"question": "How many cars can each team enter?", "split": "dev", "article": "A2.1.3", "evidence": "two F1 Cars entered by each F1 Team", "answer": "two|\\b2\\b"}
+{"question": "How many races can there be in a season?", "split": "dev", "article": "A2.1.2", "evidence": "maximum number of Competitions in the Championship is 24", "answer": "\\b24\\b"}
+{"question": "How long is Q3?", "split": "dev", "article": "B2.4.2", "evidence": "resume for thirteen (13) minutes", "answer": "thirteen|\\b13\\b"}
+{"question": "How many engines can a driver use in a season?", "split": "dev", "article": "B8.2.2", "evidence": "3 engines", "answer": "\\b3\\b|three"}
+{"question": "Is traction control allowed?", "split": "dev", "article": "C9.1.2", "evidence": "preventing the driven wheels from spinning under power", "answer": "\\bno\\b|\\bnot\\b"}
+{"question": "Do drivers need a super licence?", "split": "dev", "article": "A3.3.1", "evidence": "Super Licence", "answer": "^\\W*yes|must"}
+{"question": "What is the budget cap for a team?", "split": "dev", "article": "D4.1.3", "evidence": "US Dollars (‘000): 215’000", "answer": "(US Dollars|USD|US\\$|\\$)\\W{0,3}215|215[\\W\\d]{0,8}(million )?(US Dollars|USD|dollars)"}
+{"question": "What fuel do the cars use?", "split": "dev", "article": "C16.2", "evidence": "only fuel permitted is petrol", "answer": "petrol"}
+{"question": "What happens if two drivers finish the season with equal points?", "split": "dev", "article": "A2.1.4", "evidence": "greatest number", "answer": "(greatest|most|highest) number of (first|win)|most (wins|first)"}
+{"question": "How wide can an F1 car be?", "split": "dev", "article": "C2.3.1", "evidence": "950mm from the plane Y=0", "answer": "\\b950|1[,. ]?900"}
+{"question": "What penalties can the stewards give for an incident in the race?", "split": "dev", "article": "B1.9.5", "evidence": "five (5) second time penalty", "answer": "\\b5\\b|five|drive"}
+{"question": "When does the safety car come out?", "split": "dev", "article": "B5.13", "evidence": "immediate physical danger", "answer": "danger"}
+{"question": "Can a car be disqualified after weighing?", "split": "dev", "article": "B3.2.5", "evidence": "disqualify them", "answer": "^\\W*yes|disqualif"}
+{"question": "How many cars per team may be available during a race weekend?", "split": "dev", "article": "B8.1.1", "evidence": "no more than two (2) F1 Cars", "answer": "two|\\b2\\b"}
+{"question": "Is overtaking allowed behind the safety car?", "split": "dev", "article": "B5.13.2", "evidence": "overtake", "answer": "\\bno\\b|\\bnot\\b"}
+{"question": "Can the car have a windscreen?", "split": "dev", "article": "C3.13.1", "evidence": "A transparent windscreen", "answer": "^\\W*yes|\\bmay\\b"}
 {"question": "Who won the 2025 drivers' championship?", "split": "dev", "article": null}
 {"question": "How much do Formula 1 drivers earn per year?", "split": "test", "article": null}
 {"question": "What does a ticket for the Monaco Grand Prix cost?", "split": "test", "article": null}

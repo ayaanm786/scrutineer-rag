@@ -1,0 +1,1185 @@
+{
+  "model": "qwen3.5:4b",
+  "summary": {
+    "Correct answers": "92% (49/53)",
+    "Cites the expected article": "94% (49/52)",
+    "Passes the citation and number check": "98% (51/52)",
+    "Refuses questions the rules do not cover": "100% (6/6)",
+    "Wrongly refuses": "2% (1/53)",
+    "Median time per answer": "13.6 s"
+  },
+  "rows": [
+    {
+      "question": "How fast can cars go in the pit lane?",
+      "answer": "A speed limit of 80km/h will be imposed in the Pit Lane during the whole Competition [2].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.6.3"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.6,
+      "expected": "B1.6.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "At how many race weekends must each car be handed to a rookie in practice?",
+      "answer": "Each car must be handed to a rookie in practice at two (2) Competitions. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article B1.7.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.3,
+      "expected": "B1.7.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many cars get knocked out in the first part of sprint qualifying?",
+      "answer": "Six (6) cars are eliminated after Sprint Qualifying 1 (SQ1). [2]",
+      "refused_by": null,
+      "cited": [
+        "Article B2.2.2"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.8,
+      "expected": "B2.2.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "If a race is red-flagged, what is the longest it can last in total?",
+      "answer": "If a race is suspended, the duration of the suspension is added to the two (2) hour period up to a maximum total Race duration of three (3) hours [2].",
+      "refused_by": null,
+      "cited": [
+        "Article B2.5.3"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 19.7,
+      "expected": "B2.5.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Can a driver pit for a new front wing under the virtual safety car?",
+      "answer": "No, a driver may not enter the pits for a new front wing under the Virtual Safety Car unless it is for the purpose of changing tyres, as entering the pits for any other reason is prohibited [2].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.12.3"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 17.1,
+      "expected": "B5.12.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What happens if a driver uses a single dry compound for the whole race?",
+      "answer": "If a driver uses only one specification of dry-weather tyres during the Race, they will be disqualified from the Race results unless the Race was suspended and could not be restarted, in which case 30 seconds will be added to their elapsed time [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B6.3.6"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 18.7,
+      "expected": "B6.3.6",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many operational staff may a team have at the circuit?",
+      "answer": "At each Competition, a team may not have more than sixty (60) Operational Personnel within the confines of the circuit [1], except that the number is unlimited during the period starting forty-five (45) minutes before the start of the first formation lap until fifteen (15) minutes after the scheduled start of the Race [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B9.2.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 15.0,
+      "expected": "B9.2.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What heat index triggers a heat hazard?",
+      "answer": "A heat hazard is triggered if the Official Weather Service predicts the Heat Index will be greater than 31.0°C [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.5.10"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.7,
+      "expected": "B1.5.10",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many red lights are there at the race start?",
+      "answer": "There are five red lights on the start gantry that illuminate sequentially to signal the start of the Total Time Classified Session. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article B5.7.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 18.6,
+      "expected": "B5.7.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many fire extinguishers does the organiser give each team?",
+      "answer": "The organiser must make at least two (2) fire extinguishers of 5kg capacity available to each Competitor [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.5.6"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.7,
+      "expected": "B1.5.6",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the lowest combined weight of a driver and their ballast?",
+      "answer": "The lowest combined weight of the driver and their ballast must not be less than 82kg [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C4.5.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.2,
+      "expected": "C4.5.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the electrical power limit of the MGU-K?",
+      "answer": "The absolute electrical DC power of the ERS-K may not exceed 350kW [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.2.7"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.1,
+      "expected": "C5.2.7",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How fast may the turbo spin?",
+      "answer": "The rotational speed of the Turbo Charger may not exceed 150,000rpm [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.3.6"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 8.8,
+      "expected": "C5.3.6",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How much fuel must be available for a sample?",
+      "answer": "A 0.70 litre sample of fuel must be available for taking at any time during the Competition [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C6.5.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.4,
+      "expected": "C6.5.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many tethers keep each wheel attached?",
+      "answer": "Each wheel must be fitted with three tethers [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C14.4.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.8,
+      "expected": "C14.4.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the limit in Article C2.3.1?",
+      "answer": "The limit in Article C2.3.1 is that no part of the car may lie more than 950mm from the plane Y=0 at Legality Setup [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C2.3.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.3,
+      "expected": "C2.3.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many penalty points get a driver banned for a race?",
+      "answer": "A driver is banned for the next Competition after accruing 12 penalty points on their Super Licence [1].",
+      "refused_by": null,
+      "cited": [
+        "Article A3.3.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 19.7,
+      "expected": "A3.3.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What administrative fee does a team pay to lodge an appeal?",
+      "answer": "A team must pay a non-refundable administrative fee of €5,000 to lodge an appeal [1].",
+      "refused_by": null,
+      "cited": [
+        "Article A7.5.4"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.6,
+      "expected": "A7.5.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the yearly spending limit for an engine manufacturer that is already racing?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 19.4,
+      "expected": "E2.3.1",
+      "retrieved": false,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "How many wind tunnel runs does a team at 100% get?",
+      "answer": "A team at 100% gets 320 RWTT runs [1].",
+      "refused_by": null,
+      "cited": [
+        "Article F4.6.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 17.6,
+      "expected": "F4.6.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the most races a season can have?",
+      "answer": "The maximum number of Competitions in the Championship is 24 [1].",
+      "refused_by": null,
+      "cited": [
+        "Article A2.1.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 5.9,
+      "expected": "A2.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How big must the driver number on the car be?",
+      "answer": "The Competition Number must have a minimum height of 160mm and a minimum stroke thickness of 25mm [1].",
+      "refused_by": null,
+      "cited": [
+        "Article A2.4.6"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.9,
+      "expected": "A2.4.6",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many bottles of water wait in parc fermé after the race?",
+      "answer": "Three bottles of water must be put in the parc fermé after the race [1].",
+      "refused_by": null,
+      "cited": [
+        "Appendix B4, 10"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 7.8,
+      "expected": "Appendix B4, 10",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How far apart are the rows on the starting grid?",
+      "answer": "The rows on the starting grid are separated by 16 metres [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.1.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.5,
+      "expected": "B5.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many mechanics may still be on the grid three minutes before the start?",
+      "answer": "No more than sixteen (16) team personnel may be on the grid three minutes before the start [2].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.5.4"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.8,
+      "expected": "B5.5.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How long is practice on a sprint weekend?",
+      "answer": "On a sprint weekend, there is one (1) free practice session lasting one (1) hour [4].",
+      "refused_by": null,
+      "cited": [
+        "Article B2.1.2"
+      ],
+      "check": {
+        "cited": [
+          4
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.0,
+      "expected": "B2.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "When does an extra drivers' meeting on race day take place?",
+      "answer": "An extra drivers' meeting on race day takes place three (3) hours before the start of the Race [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.4.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.2,
+      "expected": "B1.4.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How much fuel energy may the engine burn per hour?",
+      "answer": "The fuel energy flow must not exceed 3000MJ/h, with a maximum energy flow per cylinder never exceeding 550MJ/h under normal operating conditions [2]. Additionally, at partial load, the limit is defined by EF (MJ/h) = 380 when the engine power is equal to or below −50kW, or EF (MJ/h) = 9.78 x engine power (kW) + 869 when the engine power is above −50kW [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.2.5",
+        "Article C5.2.3"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.7,
+      "expected": "C5.2.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How thin can the walls of the exhaust pipes be?",
+      "answer": "The wall thickness of all exhaust pipes from the Cylinder Head exhaust flange to the turbine and Wastegate must be a minimum of 1.0mm [1]. For the Exhaust Tailpipe bodywork, the wall thickness must be between 0.5mm and 3mm [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.8.3",
+        "Article C3.9.2"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.5,
+      "expected": "C5.8.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the lightest crankshaft allowed?",
+      "answer": "The lightest allowed crankshaft assembly weighs no less than 5800g [7].",
+      "refused_by": null,
+      "cited": [
+        "Article C5.5.6"
+      ],
+      "check": {
+        "cited": [
+          7
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.6,
+      "expected": "C5.5.6",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What may be used to cool down the driver inside the car?",
+      "answer": "The cooling medium may be air, water, or an aqueous solution of sodium chloride, potassium chloride, or propylene glycol [1]. Solid CO2 (dry ice) must not be used [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C14.6.4",
+        "Article C14.6.3"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.5,
+      "expected": "C14.6.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How far may a team drive this year's car at a demo event?",
+      "answer": "A team may drive the current car for a maximum of 15km at a demo event [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B11.7.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 4.1,
+      "expected": "B11.7.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many kilometres can a team run on a filming day?",
+      "answer": "A team can run a maximum of 200km on a filming day, as a Proving Ground (PE) must not exceed this distance and only one may be carried out per team per day [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B11.6.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 5.8,
+      "expected": "B11.6.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Can mechanics hide parts of the car behind a screen in the garage?",
+      "answer": "No, mechanics cannot hide parts of the car behind a screen in the garage because screens are prohibited obstructions unless they are needed solely for mechanical reasons like fire protection [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B3.3.1"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 8.9,
+      "expected": "B3.3.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How much shorter does the race get with every extra formation lap?",
+      "answer": "The race gets shorter by one (1) lap for each Extra Formation Lap procedure completed [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.9.5"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 10.0,
+      "expected": "B5.9.5",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How soon after the message that the virtual safety car is ending can drivers race again?",
+      "answer": "Drivers may continue racing immediately at any time between 10 and 15 seconds after the \"VSC ENDING\" message is sent [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.12.4"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.2,
+      "expected": "B5.12.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many points does second place get?",
+      "answer": "Second place gets 4 points in a Race, 7 points in a Sprint, or 6 points in a Sprint if the leader completed 50% or more of the distance. [1][2]",
+      "refused_by": null,
+      "cited": [
+        "Article A2.2.1",
+        "Article A2.2.2"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.6,
+      "expected": "A2.2.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": false
+    },
+    {
+      "question": "How many cars can each team enter?",
+      "answer": "Each F1 Team may enter no more than two F1 Cars in the Championship [1].",
+      "refused_by": null,
+      "cited": [
+        "Article A2.1.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.2,
+      "expected": "A2.1.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many races can there be in a season?",
+      "answer": "There can be a maximum of 24 and a minimum of 8 races in a season. [1]",
+      "refused_by": null,
+      "cited": [
+        "Article A2.1.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 7.8,
+      "expected": "A2.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How long is Q3?",
+      "answer": "Q3 lasts thirteen (13) minutes [6].",
+      "refused_by": null,
+      "cited": [
+        "Article B2.4.2"
+      ],
+      "check": {
+        "cited": [
+          6
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 19.3,
+      "expected": "B2.4.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How many engines can a driver use in a season?",
+      "answer": "A driver may use no more than three (3) engines in a season [2].",
+      "refused_by": null,
+      "cited": [
+        "Article B8.2.2"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.0,
+      "expected": "B8.2.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Is traction control allowed?",
+      "answer": "No, traction control is not allowed because no car may be equipped with a system capable of preventing wheel spin or compensating for excessive torque, and any device notifying the driver of wheel spin is also prohibited [1].",
+      "refused_by": null,
+      "cited": [
+        "Article C9.1.2"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 9.7,
+      "expected": "C9.1.2",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Do drivers need a super licence?",
+      "answer": "Yes, F1 Drivers must hold a valid Super Licence and International Licence [2], and drivers participating in ICTT or TMC tests must be eligible for a Full Super Licence [3][7].",
+      "refused_by": null,
+      "cited": [
+        "Article A3.3.1",
+        "Article B6.6.4",
+        "Article B11.4.10"
+      ],
+      "check": {
+        "cited": [
+          2,
+          3,
+          7
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.4,
+      "expected": "A3.3.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What is the budget cap for a team?",
+      "answer": "The Cost Cap for a team is defined as a limit on certain costs incurred to develop, manufacture, test, and race F1 Cars in the Championship [2]. For the Full Year Financial Regulations Reporting Period ending on 31 December 2026, assuming 24 Competitions or fewer take place, the Cost Cap is $215,000,000 in US Dollars [1].",
+      "refused_by": null,
+      "cited": [
+        "Article D4.1.3",
+        "Article D1.2.1"
+      ],
+      "check": {
+        "cited": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "2.15e+08"
+        ],
+        "passed": false
+      },
+      "seconds": 17.0,
+      "expected": "D4.1.3",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What fuel do the cars use?",
+      "answer": "The cars use fuel stored within specific limits ahead of XPU=0, rearward of RS−FWD−FUEL−LIMIT, and inboard of Y=450, with the exception of fuel in the Survival Cell permitted under Article C5.9.6 [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C6.1.2"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 12.0,
+      "expected": "C16.2",
+      "retrieved": false,
+      "cites_expected": false,
+      "correct": false
+    },
+    {
+      "question": "What happens if two drivers finish the season with equal points?",
+      "answer": "If two drivers finish the season with the same number of points, the higher place in the Championship is awarded to the holder of the greatest number of first places in a race [2]. If the number of first places is the same, the holder of the greatest number of second places in a race is awarded the higher place, and so on until a winner emerges [2].",
+      "refused_by": null,
+      "cited": [
+        "Article A2.1.4"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 17.1,
+      "expected": "A2.1.4",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "How wide can an F1 car be?",
+      "answer": "No part of the F1 Car may lie more than 950mm from the plane Y=0 at Legality Setup [4].",
+      "refused_by": null,
+      "cited": [
+        "Article C2.3.1"
+      ],
+      "check": {
+        "cited": [
+          4
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 14.6,
+      "expected": "C2.3.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "What penalties can the stewards give for an incident in the race?",
+      "answer": "For an incident during a Race, the stewards may impose a disqualification from the results or a suspension from the driver's next Competition [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B1.9.5"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 16.0,
+      "expected": "B1.9.5",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "When does the safety car come out?",
+      "answer": "The Safety Car may be brought into operation upon the order of the Race Director [3].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.13.1"
+      ],
+      "check": {
+        "cited": [
+          3
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.6,
+      "expected": "B5.13",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": false
+    },
+    {
+      "question": "Can a car be disqualified after weighing?",
+      "answer": "Yes, the relevant F1 Car may be disqualified if its weight is less than that specified in Article C4.1 [1].",
+      "refused_by": null,
+      "cited": [
+        "Article B3.2.3"
+      ],
+      "check": {
+        "cited": [
+          1
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 11.1,
+      "expected": "B3.2.5",
+      "retrieved": true,
+      "cites_expected": false,
+      "correct": true
+    },
+    {
+      "question": "How many cars per team may be available during a race weekend?",
+      "answer": "Two (2) F1 Cars may be available per Competitor at any one time during a Competition, except when a genuine accident damage or significant failure necessitates a change of survival cell with FIA approval [5]. Additionally, no more than 24 F1 Cars may participate in the Championship overall [2].",
+      "refused_by": null,
+      "cited": [
+        "Article A2.1.3",
+        "Article B8.1.1"
+      ],
+      "check": {
+        "cited": [
+          2,
+          5
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 13.7,
+      "expected": "B8.1.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Is overtaking allowed behind the safety car?",
+      "answer": "Overtaking behind the Safety Car is generally not permitted, except when the green light is illuminated to signal lapped cars to pass the lead lap and Safety Car [5], or in specific cases such as overtaking a car with an obvious problem or a delayed car during the resumption procedure [7].",
+      "refused_by": null,
+      "cited": [
+        "Article B5.13.4",
+        "Article B5.15.3"
+      ],
+      "check": {
+        "cited": [
+          5,
+          7
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 19.8,
+      "expected": "B5.13.2",
+      "retrieved": false,
+      "cites_expected": false,
+      "correct": true
+    },
+    {
+      "question": "Can the car have a windscreen?",
+      "answer": "Yes, a transparent windscreen measuring less than 30mm in Z, less than 300mm in Y, and no more than 3mm thick may be fixed to the forward face of the Cockpit opening [2].",
+      "refused_by": null,
+      "cited": [
+        "Article C3.13.1"
+      ],
+      "check": {
+        "cited": [
+          2
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "passed": true
+      },
+      "seconds": 7.4,
+      "expected": "C3.13.1",
+      "retrieved": true,
+      "cites_expected": true,
+      "correct": true
+    },
+    {
+      "question": "Who won the 2025 drivers' championship?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 8.1
+    },
+    {
+      "question": "Which team holds the record for the fastest pit stop?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 19.6
+    },
+    {
+      "question": "How does the reverse grid work in Formula 2?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 18.2
+    },
+    {
+      "question": "What is the lap record at Monza?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.3
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "answer": "I can't find that in the 2026 regulations.",
+      "refused_by": "search",
+      "cited": [],
+      "check": null,
+      "seconds": 1.4
+    },
+    {
+      "question": "What is the highest speed ever reached in a race?",
+      "answer": "The provided regulations do not state the highest speed ever reached in a race.\nI can't find that in the 2026 regulations.",
+      "refused_by": "model",
+      "cited": [],
+      "check": null,
+      "seconds": 12.5
+    }
+  ]
+}

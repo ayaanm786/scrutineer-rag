@@ -58,7 +58,7 @@ What these numbers taught:
 ```mermaid
 flowchart LR
     subgraph Build["Build once"]
-        PDF[6 FIA PDFs] --> Parse[Parse layout<br>into articles] --> Chunk[2,997 chunks<br>with headings]
+        PDF[6 FIA PDFs] --> Parse[Parse layout<br>into articles] --> Chunk[3,005 chunks<br>with headings]
         Chunk --> Vectors[(FAISS<br>vectors)]
         Chunk --> Words[(BM25<br>words)]
     end
@@ -70,7 +70,7 @@ flowchart LR
         Words --> Fuse
         Fuse --> Rerank[Cross-encoder<br>reranks top 30]
         Rerank -->|nothing relevant| Refuse[Refuse]
-        Rerank -->|up to 5 rules| LLM[Language model]
+        Rerank -->|up to 7 rules| LLM[Language model]
         LLM --> Check[Check citations<br>and numbers]
         Check --> Answer[Answer]
     end
@@ -78,7 +78,7 @@ flowchart LR
 
 | Step | What happens | Why |
 |---|---|---|
-| **Parse** ([`parse.py`](scrutineer/parse.py)) | Reads position, size and colour of the text to find article numbers, headings and paragraphs. | Plain text extraction mixes in page headers, comments and rules for later seasons. |
+| **Parse** ([`parse.py`](scrutineer/parse.py)) | Reads position, size and colour of the text to find article numbers, headings and paragraphs. A table row becomes one line: `1st \| 6 \| 13 \| 19 \| 25`. | Plain text extraction mixes in page headers, comments and rules for later seasons, and turns tables into a long line of numbers. |
 | **Chunk** ([`chunk.py`](scrutineer/chunk.py)) | One chunk per article. Long articles are split between paragraphs. Each chunk starts with its headings. | A rule stays whole, and "it may be amended" makes sense only under the heading "Pit Lane". |
 | **Index** ([`index.py`](scrutineer/index.py)) | Stores a 384-number vector per chunk in FAISS, and the words for BM25. | About 3,000 vectors need no vector database: exact search takes around a millisecond. |
 | **Search** ([`retrieve.py`](scrutineer/retrieve.py)) | Vector search finds the same meaning, BM25 finds exact words. Reciprocal rank fusion merges both lists. An article named in the question comes first. | Vectors are weak at codes such as "C2.3.1". Fusion needs only ranks, so the two kinds of score never have to be compared. |
@@ -111,7 +111,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ollama pull qwen3.5:4b             # the language model, 3.3 GB
 python -m scrutineer build         # downloads the PDFs and builds the index, a few minutes
-python -m scrutineer serve --open  # http://localhost:8000
+python -m scrutineer serve --open  # http://127.0.0.1:8000
 ```
 
 There is also a command for a single question:
@@ -124,13 +124,13 @@ python -m scrutineer ask "How fast can a car go in the pit lane?"
 
 All settings are in [`config.py`](scrutineer/config.py). To change one, copy `.env.example` to `.env`. The language model can be anything with an OpenAI-compatible API, so a hosted model only needs `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`. Only Ollama has been tested so far.
 
-By default the app starts its own Ollama server on port 11435 and stops it at the end. The reason is memory: Ollama normally keeps every old prompt, up to 8 GB. After about 80 questions, that made a 16 GB laptop run out of memory. Every question brings different rules into the prompt, so old prompts are of no use here. This server runs with that cache turned off and stays at about 4 GB. To use an Ollama server that is already running, set `LLM_BASE_URL=http://localhost:11434/v1`.
+By default the app starts its own Ollama server on port 11435 and stops it at the end. The reason is memory: Ollama normally keeps every old prompt, up to 8 GB. After about 80 questions, that made a 16 GB laptop run out of memory. Every question brings different rules into the prompt, so old prompts are of no use here. This server runs with that cache turned off and stays at about 4 GB. To use an Ollama server that is already running, set `LLM_BASE_URL=http://127.0.0.1:11434/v1`.
 
 ## Test and measure it
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                      # 58 tests, about 10 seconds
+pytest                      # 61 tests, about 10 seconds
 python -m eval.retrieval    # the search table above
 python -m eval.chunking     # the chunking table
 python -m eval.answers      # the answers table, takes several minutes
@@ -152,7 +152,7 @@ data/          regulations and index, created by "build" and not in this reposit
 - **Everyday words can miss the official ones.** A small glossary in [`retrieve.py`](scrutineer/retrieve.py) covers common cases such as "halo", which the FIA calls "Secondary Roll Structure". "Spending limit for an engine manufacturer" still fails.
 - **One search per question.** Questions that need several articles at once may get an incomplete answer, and there is no memory of earlier questions.
 - **The check covers citations and numbers, not meaning.** A sentence can cite the right rule and still explain it badly.
-- **Drawings and some tables** are not read as well as text.
+- **Drawings are not read**, only text and tables.
 - **The test set is small.** It has 50 questions, written for this project from the documents, so one question changes a score by 2.5 points or more.
 - **The regulations change.** The links in `config.py` point to the issues that were current in December 2026.
 

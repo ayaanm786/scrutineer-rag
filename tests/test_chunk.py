@@ -38,6 +38,13 @@ def test_text_without_sentences_is_still_split():
     assert all(words(c.text) <= MAX_WORDS for c in chunks)
 
 
+def test_long_table_is_split_between_its_rows():
+    row = "part | " + "value " * 40
+    chunks = make_chunks([article("\n".join([row.strip()] * 12))])
+    assert len(chunks) > 1
+    assert all(line.startswith("part | ") for c in chunks for line in c.text.split("\n"))
+
+
 def test_highlight_has_one_area_per_page():
     (chunk,) = make_chunks([article("First page.", "Second page.")])
     assert chunk.boxes == [[3, 100, 200], [4, 100, 200]]

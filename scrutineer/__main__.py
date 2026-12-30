@@ -56,7 +56,7 @@ def serve(port: int, open_browser: bool) -> None:
     from .api import create_app
     from .llm import start_ollama
 
-    url = f"http://localhost:{port}"
+    url = f"http://127.0.0.1:{port}"
     print(f"Loading models. The app will be at {url}")
     start_ollama()
     if open_browser:

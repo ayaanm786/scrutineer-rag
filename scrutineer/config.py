@@ -22,7 +22,9 @@ SECTIONS = {
     "F": ("Operational", FIA_BASE + "f_operational_-_iss_11_-_2026-10-01.pdf"),
 }
 SEASON = 2026
-OLLAMA_URL = "http://localhost:11435/v1"  # Ollama's own default is 11434, so both can run
+# Ollama's own default port is 11434, so both can run. The name localhost costs 2 seconds per call
+# on Windows, because it tries IPv6 first.
+OLLAMA_URL = "http://127.0.0.1:11435/v1"
 
 
 class Settings(BaseSettings):
@@ -35,9 +37,9 @@ class Settings(BaseSettings):
     # Retrieval sizes
     candidates: int = 30  # taken from each of BM25 and dense search
     rerank_pool: int = 30  # how many fused results the cross-encoder scores
-    top_k: int = 5  # passages given to the LLM
+    top_k: int = 7  # passages given to the LLM
     rrf_k: int = 60  # rank fusion constant
-    min_score: float = -5.0  # weaker passages are dropped; none left -> refuse without the LLM
+    min_score: float = -7.0  # weaker passages are dropped; none left -> refuse without the LLM
 
     # Any OpenAI-compatible chat endpoint. By default the app runs its own Ollama server here.
     llm_base_url: str = OLLAMA_URL

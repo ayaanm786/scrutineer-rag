@@ -11,6 +11,7 @@ from .config import SEASON, SECTIONS
 from .parse import Article, Paragraph
 
 MAX_WORDS = 260  # about 400 tokens, which leaves room for the header in a 512-token model
+SENTENCE_END = re.compile(r"(?<=[.;:]) ")
 
 
 @dataclass
@@ -52,8 +53,10 @@ def words(text: str) -> int:
 def _split_long_paragraph(paragraph: Paragraph) -> list[Paragraph]:
     if words(paragraph.text) <= MAX_WORDS:
         return [paragraph]
-    sentences = re.split(r"(?<=[.;:]) ", paragraph.text)
-    if max(words(s) for s in sentences) > MAX_WORDS:  # e.g. a table: no sentences to split at
+    is_table = "\n" in paragraph.text
+    space = "\n" if is_table else " "
+    sentences = paragraph.text.split("\n") if is_table else SENTENCE_END.split(paragraph.text)
+    if max(words(s) for s in sentences) > MAX_WORDS:  # e.g. a long list without punctuation
         tokens = paragraph.text.split()
         sentences = [" ".join(tokens[i : i + 50]) for i in range(0, len(tokens), 50)]
     pieces, current = [], ""
@@ -62,7 +65,7 @@ def _split_long_paragraph(paragraph: Paragraph) -> list[Paragraph]:
             pieces.append(current)
             current = sentence
         else:
-            current = f"{current} {sentence}".strip()
+            current = f"{current}{space}{sentence}".strip()
     pieces.append(current)
     return [Paragraph(piece, paragraph.boxes) for piece in pieces]
 
