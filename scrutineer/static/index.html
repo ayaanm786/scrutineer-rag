@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrutineer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2318211d'/><rect x='3' y='6' width='10' height='4' fill='%23ffd61a'/></svg>"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Scrutineer</h1>
+      <p>Ask about the 2026 Formula 1 regulations. Every answer shows the rule it came from.</p>
+      <p id="status" role="status"></p>
+    </header>
+
+    <main>
+      <section class="chat" aria-label="Questions and answers">
+        <div id="log" aria-live="polite">
+          <div id="welcome">
+            <h2>What do you want to check?</h2>
+            <ul id="examples"></ul>
+          </div>
+        </div>
+        <form id="form">
+          <label for="question" class="visually-hidden">Your question</label>
+          <input
+            id="question"
+            type="text"
+            maxlength="500"
+            autocomplete="off"
+            placeholder="How fast can a car go in the pit lane?"
+          />
+          <button type="submit">Ask</button>
+        </form>
+        <p class="note">
+          Unofficial. Not connected to the FIA or Formula 1. The published regulations always decide.
+        </p>
+      </section>
+
+      <aside id="evidence" aria-label="Rules used for the answer" hidden>
+        <h2>Rules found</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rule</th>
+              <th scope="col" title="Position in the keyword search (BM25)">Keyword</th>
+              <th scope="col" title="Position in the search by meaning (embeddings)">Meaning</th>
+              <th scope="col" title="Position after merging both lists">Merged</th>
+              <th scope="col" title="Final score from the reranker. Higher is more relevant.">
+                Score
+              </th>
+            </tr>
+          </thead>
+          <tbody id="sources"></tbody>
+        </table>
+        <div id="rule"></div>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
