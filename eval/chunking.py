@@ -33,7 +33,10 @@ def fixed_size_chunks() -> list[Chunk]:
 
 def evidence_found(retriever: Retriever, mode: str, question: dict) -> bool:
     hits = retriever.search(question["question"], mode=mode, top_k=5)
-    return any(question["evidence"] in " ".join(hit.chunk.text.split()) for hit in hits)
+    # Our chunks hold labelled tables, the baseline holds plain ones. Either quote counts.
+    quotes = [question["evidence"], question.get("plain_evidence", question["evidence"])]
+    texts = [" ".join(hit.chunk.text.split()) for hit in hits]
+    return any(quote in text for quote in quotes for text in texts)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@
 {"question": "When does parc fermé begin for the Grand Prix?", "split": "test", "article": "B3.5.1", "evidence": "leaves the Pit Lane for the first time during Qualifying", "answer": "qualifying"}
 {"question": "Can a driver pit for a new front wing under the virtual safety car?", "split": "dev", "article": "B5.12.3", "evidence": "for the purpose of changing tyres", "answer": "tyre"}
 {"question": "Is the winner allowed to do donuts after the finish?", "split": "test", "article": "B5.16.3", "evidence": "act of celebration", "answer": "celebrat"}
-{"question": "How many sets of soft tyres does a driver get on a normal weekend?", "split": "test", "article": "B6.2.4", "evidence": "Soft Specification | Standard Format Competition: 8", "answer": "\\b8\\b|eight"}
+{"question": "How many sets of soft tyres does a driver get on a normal weekend?", "split": "test", "article": "B6.2.4", "evidence": "Soft Specification | Standard Format Competition: 8", "answer": "\\b8\\b|eight", "plain_evidence": "Soft Specification 8 6 7"}
 {"question": "What happens if a driver uses a single dry compound for the whole race?", "split": "dev", "article": "B6.3.6", "evidence": "disqualification", "answer": "disqualif"}
 {"question": "What is the basic limit on turbochargers per driver per season?", "split": "test", "article": "B8.2.2", "evidence": "3 turbochargers (TC)", "answer": "\\b3\\b|three"}
 {"question": "Do drivers get an extra power unit element in the 2026 season?", "split": "test", "article": "B8.2.3", "evidence": "permitted to use an additional unit", "answer": "^\\W*yes|permitted to use|\\b(can|may) use"}
@@ -23,7 +23,7 @@
 {"question": "What happens to a qualifying lap set under double yellow flags?", "split": "test", "article": "B1.8.4", "evidence": "will have that lap time deleted", "answer": "delet"}
 {"question": "How many reprimands in a season lead to a grid penalty?", "split": "test", "article": "B1.9.5", "evidence": "five (5) reprimands", "answer": "five|\\b5\\b"}
 {"question": "How many red lights are there at the race start?", "split": "dev", "article": "B5.7.2", "evidence": "five red lights", "answer": "five|\\b5\\b"}
-{"question": "Can teams change the front wing angle in parc fermé?", "split": "test", "article": "Appendix B2, 2.1", "evidence": "adjustment of the position of the Front Wing Profiles", "answer": "^\\W*yes|\\b(can|may) (change|adjust|be (changed|adjusted))|\\b(is|are) (permitted|allowed)"}
+{"question": "Can teams change the front wing angle in parc fermé?", "split": "test", "article": "Appendix B2, 2.1", "evidence": "adjustment of the position of the Front Wing Profiles", "answer": "^\\W*yes|\\b(can|may) (change|adjust|be (changed|adjusted))|\\b(is|are) (permitted|allowed)", "plain_evidence": "adjustment of the position, not controlled by the FIA Standard ECU, of the Front Wing Profiles"}
 {"question": "How heavy can a podium trophy be?", "split": "test", "article": "Appendix B4, 4", "evidence": "must not exceed 5kg", "answer": "\\b5"}
 {"question": "How many fire extinguishers does the organiser give each team?", "split": "dev", "article": "B1.5.6", "evidence": "two (2) fire extinguishers", "answer": "two|\\b2\\b"}
 {"question": "What is the longest wheelbase allowed?", "split": "test", "article": "C2.3.3", "evidence": "less than or equal to 3400mm", "answer": "3[,. ]?400|3\\.4"}
@@ -47,8 +47,8 @@
 {"question": "How many pieces can the plank be made from?", "split": "test", "article": "C3.6.2", "evidence": "no more than three pieces", "answer": "three|\\b3\\b"}
 {"question": "What is the maximum torque of the MGU-K?", "split": "test", "article": "C5.2.11", "evidence": "500Nm", "answer": "\\b500"}
 {"question": "How many penalty points get a driver banned for a race?", "split": "dev", "article": "A3.3.1", "evidence": "12 penalty points", "answer": "\\b12\\b|twelve"}
-{"question": "How many points does the winner of a sprint score?", "split": "test", "article": "A2.2.2", "evidence": "1st | Points Col. 1 ≥ 50%: 8", "answer": "\\b8\\b|eight"}
-{"question": "How many points is a full-length Grand Prix win worth?", "split": "test", "article": "A2.2.1", "evidence": "Points Col. 4 ≥75%: 25", "answer": "\\b25\\b"}
+{"question": "How many points does the winner of a sprint score?", "split": "test", "article": "A2.2.2", "evidence": "1st | Points Col. 1 ≥ 50%: 8", "answer": "\\b8\\b|eight", "plain_evidence": "1st 8"}
+{"question": "How many points is a full-length Grand Prix win worth?", "split": "test", "article": "A2.2.1", "evidence": "Points Col. 4 ≥75%: 25", "answer": "\\b25\\b", "plain_evidence": "1st 6 13 19 25"}
 {"question": "What administrative fee does a team pay to lodge an appeal?", "split": "dev", "article": "A7.5.4", "evidence": "administrative fee of €5,000", "answer": "5[,. ]?000"}
 {"question": "By what date must a team pay its entry fee?", "split": "test", "article": "A3.1.2", "evidence": "15 December", "answer": "15 December|December 15"}
 {"question": "How much can a team spend in a season with 24 races?", "split": "test", "article": "D4.1.2", "evidence": "US Dollars 215,000,000", "answer": "\\b215"}

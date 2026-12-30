@@ -5,7 +5,7 @@
       "hit@1": 0.325,
       "hit@5": 0.65,
       "mrr@10": 0.47625,
-      "median_ms": 2,
+      "median_ms": 4,
       "missed_in_top_5": [
         "How many different drivers can a team race in one season?",
         "How long is a sprint race in kilometres?",
@@ -27,7 +27,7 @@
       "hit@1": 0.625,
       "hit@5": 0.9,
       "mrr@10": 0.7447916666666667,
-      "median_ms": 10,
+      "median_ms": 81,
       "missed_in_top_5": [
         "How long do cars run in Q1?",
         "How long is a sprint race in kilometres?",
@@ -39,7 +39,7 @@
       "hit@1": 0.5,
       "hit@5": 0.85,
       "mrr@10": 0.6466666666666667,
-      "median_ms": 14,
+      "median_ms": 189,
       "missed_in_top_5": [
         "How many different drivers can a team race in one season?",
         "How long is a sprint race in kilometres?",
@@ -53,7 +53,7 @@
       "hit@1": 0.75,
       "hit@5": 0.975,
       "mrr@10": 0.8383333333333333,
-      "median_ms": 911,
+      "median_ms": 1475,
       "missed_in_top_5": [
         "How many times a year may a team ignore the first overnight working restriction?"
       ]
