@@ -30,6 +30,13 @@ def test_exact_article_number_is_found(retriever):
     assert retriever.search("C9.6.1", mode="bm25")[0].chunk.article == "C9.6.1"
 
 
+def test_named_article_comes_first_whatever_its_score(retriever):
+    hits = retriever.search("Is the speed limit in the Pit Lane in article c9.6.1?")
+    assert [h.chunk.article for h in hits[:2]] == ["C9.6.1", "B1.6.3"]
+    assert hits[0].named
+    assert hits[0].score < hits[1].score
+
+
 def test_rules_for_later_seasons_only_when_asked(retriever):
     now = retriever.search("What is the Race distance?")
     assert all(hit.chunk.year == 2026 for hit in now)

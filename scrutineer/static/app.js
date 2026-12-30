@@ -152,7 +152,7 @@ function showSources(sources, selected) {
         element("td", {}, name),
         element("td", { text: source.bm25_rank ?? "–" }),
         element("td", { text: source.dense_rank ?? "–" }),
-        element("td", { text: source.fused_rank }),
+        element("td", { text: source.fused_rank ?? "–" }),
         element("td", { text: source.score.toFixed(2) }),
       );
       if (source.n === selected) row.setAttribute("aria-selected", "true");

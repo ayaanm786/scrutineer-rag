@@ -4,6 +4,7 @@
 2. Dense search finds the same meaning in different words.
 3. Reciprocal rank fusion merges the two ranked lists.
 4. A cross-encoder reads question and passage together and sorts the best candidates again.
+   An article that the question names ("C2.3.1") always comes first.
 """
 
 import re
@@ -18,6 +19,7 @@ from .index import Index, load_models, tokenize
 # BGE models are trained with this instruction in front of the question (not the passages).
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 MODES = ("bm25", "dense", "hybrid", "rerank")
+ARTICLE_NUMBER = re.compile(r"\b[A-F]\d+(?:\.\d+)+\b", re.IGNORECASE)
 
 # Fans and the FIA use different words. The official ones are added to the question.
 GLOSSARY = {
@@ -41,6 +43,7 @@ class Hit:
     bm25_rank: int | None = None
     dense_rank: int | None = None
     fused_rank: int | None = None
+    named: bool = False  # the question asks for this article by its number
 
 
 def fuse(rankings: list[list[int]], k: int = 60) -> list[tuple[int, float]]:
@@ -94,6 +97,11 @@ class Retriever:
         _, ids = self.index.vectors.search(np.asarray(vector, dtype="float32"), wanted)
         return [int(i) for i in ids[0] if allowed[i]][: settings.candidates]
 
+    def named(self, question: str, allowed: np.ndarray) -> list[int]:
+        """The chunks of every article that the question names by its number."""
+        numbers = {number.upper() for number in ARTICLE_NUMBER.findall(question)}
+        return [c.id for c in self.index.chunks if c.article in numbers and allowed[c.id]]
+
     def search(self, question: str, mode: str = "rerank", top_k: int | None = None) -> list[Hit]:
         top_k = top_k or settings.top_k
         question = add_official_terms(question)
@@ -111,9 +119,14 @@ class Retriever:
             for rank, (i, score) in enumerate(fused, start=1)
         ]
         if mode == "rerank" and hits:
-            hits = hits[: settings.rerank_pool]
+            named = self.named(question, allowed)
+            known = {hit.chunk.id: hit for hit in hits}
+            first = [known.get(i) or Hit(self.index.chunks[i], 0.0) for i in named]
+            for hit in first:
+                hit.named = True
+            hits = first + [hit for hit in hits if not hit.named][: settings.rerank_pool]
             scores = self.reranker.predict([(question, h.chunk.rerank_text) for h in hits])
             for hit, score in zip(hits, scores, strict=True):
                 hit.score = float(score)
-            hits.sort(key=lambda h: -h.score)
+            hits.sort(key=lambda h: (not h.named, -h.score))
         return hits[:top_k]

@@ -68,7 +68,7 @@ class Assistant:
 
         found = self.retriever.search(question)
         # Weak passages only slow the language model down, so it does not get them
-        relevant = [hit for hit in found if hit.score >= settings.min_score]
+        relevant = [hit for hit in found if hit.named or hit.score >= settings.min_score]
         hits = relevant or found
         search_ms = elapsed()
         yield {
