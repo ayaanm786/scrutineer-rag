@@ -41,7 +41,8 @@ def test_rules_for_later_seasons_only_when_asked(retriever):
     now = retriever.search("What is the Race distance?")
     assert all(hit.chunk.year == 2026 for hit in now)
     later = retriever.search("What is the Race distance in 2027?")
-    assert {hit.chunk.year for hit in later} == {2026, 2027}
+    versions = [hit.chunk.year for hit in later if hit.chunk.article == "B2.5.2"]
+    assert versions == [2027]  # not the 2026 rule that it replaces, and not the 2028 one
 
 
 def test_season_comes_from_the_question():

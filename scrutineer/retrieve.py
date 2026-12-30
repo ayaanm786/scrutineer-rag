@@ -82,11 +82,21 @@ class Retriever:
         self.index = index
         self.embedder = embedder
         self.reranker = reranker
-        self.years = np.array([c.year for c in index.chunks])
 
     @classmethod
     def load(cls) -> "Retriever":
         return cls(Index.load(), *load_models(local_files_only=True))
+
+    def in_force(self, season: int) -> np.ndarray:
+        """Which chunks apply in a season. A newer version of a rule replaces the older one."""
+        rules = [c.label.removesuffix(f" ({c.year})") for c in self.index.chunks]
+        newest: dict[str, int] = {}
+        for rule, chunk in zip(rules, self.index.chunks, strict=True):
+            if chunk.year <= season:
+                newest[rule] = max(chunk.year, newest.get(rule, 0))
+        return np.array(
+            [newest.get(rule) == c.year for rule, c in zip(rules, self.index.chunks, strict=True)]
+        )
 
     def bm25(self, question: str, allowed: np.ndarray) -> list[int]:
         scores = np.where(allowed, self.index.bm25.get_scores(tokenize(question)), 0.0)
@@ -108,7 +118,7 @@ class Retriever:
     def search(self, question: str, mode: str = "rerank", top_k: int | None = None) -> list[Hit]:
         top_k = top_k or settings.top_k
         question = add_official_terms(question)
-        allowed = self.years <= season_of(question)
+        allowed = self.in_force(season_of(question))
 
         bm25 = self.bm25(question, allowed) if mode != "dense" else []
         dense = self.dense(question, allowed) if mode != "bm25" else []
