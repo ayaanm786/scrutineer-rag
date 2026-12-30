@@ -1,0 +1,93 @@
+"""Find the passages that answer a question.
+
+1. BM25 finds exact words and article numbers.
+2. Dense search finds the same meaning in different words.
+3. Reciprocal rank fusion merges the two ranked lists.
+4. A cross-encoder reads question and passage together and sorts the best candidates again.
+"""
+
+import re
+from dataclasses import dataclass
+
+import numpy as np
+
+from .chunk import Chunk
+from .config import SEASON, settings
+from .index import Index, load_models, tokenize
+
+# BGE models are trained with this instruction in front of the question (not the passages).
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+MODES = ("bm25", "dense", "hybrid", "rerank")
+
+
+@dataclass
+class Hit:
+    chunk: Chunk
+    score: float  # score of the last stage that ran
+    bm25_rank: int | None = None
+    dense_rank: int | None = None
+    fused_rank: int | None = None
+
+
+def fuse(rankings: list[list[int]], k: int = 60) -> list[tuple[int, float]]:
+    """Reciprocal rank fusion: each list gives an item 1 / (k + rank) points.
+
+    It uses ranks only, so BM25 scores (0 to 40) and cosine scores (0 to 1) never need rescaling.
+    """
+    points: dict[int, float] = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            points[item] = points.get(item, 0.0) + 1.0 / (k + rank)
+    return sorted(points.items(), key=lambda pair: -pair[1])
+
+
+def asks_about_future(question: str) -> bool:
+    """The PDFs also hold rules approved for later seasons. Use them only when asked."""
+    return any(int(year) > SEASON for year in re.findall(r"\b(20\d\d)\b", question))
+
+
+class Retriever:
+    def __init__(self, index: Index, embedder, reranker):
+        self.index = index
+        self.embedder = embedder
+        self.reranker = reranker
+        self.current = np.array([c.year == SEASON for c in index.chunks])
+
+    @classmethod
+    def load(cls) -> "Retriever":
+        return cls(Index.load(), *load_models(local_files_only=True))
+
+    def bm25(self, question: str, allowed: np.ndarray) -> list[int]:
+        scores = np.where(allowed, self.index.bm25.get_scores(tokenize(question)), 0.0)
+        best = np.argsort(-scores, kind="stable")[: settings.candidates]
+        return [int(i) for i in best if scores[i] > 0]
+
+    def dense(self, question: str, allowed: np.ndarray) -> list[int]:
+        vector = self.embedder.encode([QUERY_PREFIX + question], normalize_embeddings=True)
+        # Ask for enough extra results that filtering cannot leave us short
+        wanted = min(settings.candidates + int((~allowed).sum()), len(allowed))
+        _, ids = self.index.vectors.search(np.asarray(vector, dtype="float32"), wanted)
+        return [int(i) for i in ids[0] if allowed[i]][: settings.candidates]
+
+    def search(self, question: str, mode: str = "rerank", top_k: int | None = None) -> list[Hit]:
+        top_k = top_k or settings.top_k
+        everything = np.ones(len(self.index.chunks), dtype=bool)
+        allowed = everything if asks_about_future(question) else self.current
+
+        bm25 = self.bm25(question, allowed) if mode != "dense" else []
+        dense = self.dense(question, allowed) if mode != "bm25" else []
+        bm25_rank = {item: rank for rank, item in enumerate(bm25, start=1)}
+        dense_rank = {item: rank for rank, item in enumerate(dense, start=1)}
+
+        fused = fuse([bm25, dense], settings.rrf_k)
+        hits = [
+            Hit(self.index.chunks[i], score, bm25_rank.get(i), dense_rank.get(i), rank)
+            for rank, (i, score) in enumerate(fused, start=1)
+        ]
+        if mode == "rerank" and hits:
+            hits = hits[: settings.rerank_pool]
+            scores = self.reranker.predict([(question, h.chunk.search_text) for h in hits])
+            for hit, score in zip(hits, scores, strict=True):
+                hit.score = float(score)
+            hits.sort(key=lambda h: -h.score)
+        return hits[:top_k]
