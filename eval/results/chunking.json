@@ -1,0 +1,14 @@
+{
+  "questions": 40,
+  "fixed_chunks": 1618,
+  "evidence_in_top_5": {
+    "Fixed 200-word windows": {
+      "dense": 31,
+      "rerank": 32
+    },
+    "One chunk per article": {
+      "dense": 36,
+      "rerank": 39
+    }
+  }
+}
