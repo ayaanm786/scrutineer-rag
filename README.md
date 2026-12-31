@@ -58,25 +58,28 @@ What these numbers taught:
 
 ## How it works
 
+**Once, to build the index:**
+
 ```mermaid
 flowchart LR
-    subgraph Build["Build once"]
-        PDF[6 FIA PDFs] --> Parse[Parse layout<br>into articles] --> Chunk[3,008 chunks<br>with headings]
-        Chunk --> Vectors[(FAISS<br>vectors)]
-        Chunk --> Words[(BM25<br>words)]
-    end
-    subgraph Ask["Every question"]
-        Q[Question] --> Terms[Add official<br>terms]
-        Terms --> Vectors
-        Terms --> Words
-        Vectors --> Fuse[Rank fusion]
-        Words --> Fuse
-        Fuse --> Rerank[Cross-encoder<br>reranks top 30]
-        Rerank -->|nothing relevant| Refuse[Refuse]
-        Rerank -->|up to 7 rules| LLM[Language model]
-        LLM --> Check[Check citations<br>and numbers]
-        Check --> Answer[Answer]
-    end
+    PDF[6 FIA PDFs] --> Parse[Parse layout<br>into articles] --> Chunk[3,008 chunks<br>with headings]
+    Chunk --> Vectors[(FAISS<br>vectors)]
+    Chunk --> Words[(BM25<br>words)]
+```
+
+**For every question:**
+
+```mermaid
+flowchart LR
+    Q[Question +<br>official terms] --> V[Vector search]
+    Q --> W[BM25 search]
+    V --> Fuse[Rank<br>fusion]
+    W --> Fuse
+    Fuse --> Rerank[Rerank<br>top 30]
+    Rerank -->|up to<br>7 rules| LLM[Language<br>model]
+    Rerank -->|none fits| Refuse[Refuse]
+    LLM --> Check[Check citations<br>and numbers]
+    Check --> Answer[Answer]
 ```
 
 | Step | What happens | Why |
